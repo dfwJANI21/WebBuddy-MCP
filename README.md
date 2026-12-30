@@ -30,3 +30,8 @@ Inspects the top document on normal web pages. Browser settings, closed shadow r
 
 
 See [privacy and retention](PRIVACY.md). If you see Connection failed, run node setup.js from this directory, reload the unpacked extension and retry. N/A usually means the browser blocked injection.
+
+
+## Remove
+
+Remove the extension in your browser. Run codex mcp remove webbuddy and claude mcp remove webbuddy -s user for configured clients. In Registry Editor remove only the local.webbuddy.inspect subkey under HKCU\Software\Google\Chrome\NativeMessagingHosts and HKCU\Software\Microsoft\Edge\NativeMessagingHosts if its value points to this folder. Delete selection.json.
