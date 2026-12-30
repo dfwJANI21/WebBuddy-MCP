@@ -29,3 +29,9 @@ test('reject oversized frames before reading payload',()=>{
  const result=spawnSync(process.execPath,['host.js'],{input:header})
  assert.match(String(result.stderr),/Oversized message/)
 })
+
+
+test('reject truncated frames',()=>{
+ const result=spawnSync(process.execPath,['host.js'],{input:Buffer.from([4,0,0,0,1])})
+ assert.match(String(result.stderr),/Incomplete frame/)
+})
