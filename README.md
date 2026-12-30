@@ -17,3 +17,8 @@ In PowerShell run the line for your client from the project folder. Restart the 
 
     codex mcp add webbuddy -- node (Resolve-Path server.js).Path
     claude mcp add --scope user webbuddy -- node (Resolve-Path server.js).Path
+
+
+## Try the demo
+
+Run **node demo.js** and open http://127.0.0.1:47831. Use Alt+Shift+B or the extension icon, then click Autumn. Escape cancels. Ask “Use WebBuddy to explain the typography and motion of my selection. Which details are measured and which are inferred?”
