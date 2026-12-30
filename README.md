@@ -27,3 +27,6 @@ Run **node demo.js** and open http://127.0.0.1:47831. Use Alt+Shift+B or the ext
 ## Limits
 
 Inspects the top document on normal web pages. Browser settings, closed shadow roots and embedded frame contents are unavailable. Motion is a snapshot of up to six browser animations with five sampled keyframes each. Scripted effects may only show current transforms. Hover or click handlers on the page can still run.
+
+
+See [privacy and retention](PRIVACY.md). If you see Connection failed, run node setup.js from this directory, reload the unpacked extension and retry. N/A usually means the browser blocked injection.
