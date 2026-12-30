@@ -17,6 +17,7 @@
  label.textContent='WebBuddy  /  '+el.localName+'  ·  '+Math.round(r.width)+' × '+Math.round(r.height)+'  ·  '+getComputedStyle(el).fontSize+'  ·  Esc'
  })
  on('click',async e=>{
+ if(!e.isTrusted)return
  e.preventDefault();e.stopImmediatePropagation()
  control.abort();box.remove()
  const el=e.target,r=el.getBoundingClientRect(),s=getComputedStyle(el)
