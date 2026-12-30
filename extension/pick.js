@@ -26,7 +26,7 @@
  const data={tag:el.localName,site:location.hostname,viewport:[innerWidth,innerHeight],width:r.width,height:r.height,
  styles:Object.fromEntries(fields.map(k=>[k,s[k].slice(0,180)])),
  parent:el.parentElement?{display:getComputedStyle(el.parentElement).display,overflow:getComputedStyle(el.parentElement).overflow}:null,
- motion:el.getAnimations().slice(0,6).map(a=>({name:a.animationName?.slice(0,120),state:a.playState,durationMs:a.effect?.getComputedTiming().duration,easing:a.effect?.getTiming().easing,frames:a.effect?.getKeyframes?.().slice(0,5).map(f=>({opacity:f.opacity,transform:f.transform?.slice(0,120),offset:f.computedOffset}))}))}
+ motion:el.getAnimations().slice(0,6).map(a=>({name:a.animationName?.slice(0,120),state:a.playState,delayMs:a.effect?.getTiming().delay,direction:a.effect?.getTiming().direction,durationMs:a.effect?.getComputedTiming().duration,easing:a.effect?.getTiming().easing,frames:a.effect?.getKeyframes?.().slice(0,5).map(f=>({opacity:f.opacity,transform:f.transform?.slice(0,120),offset:f.computedOffset}))}))}
  label.textContent='Saving selection…'
  const result=await chrome.runtime.sendMessage(data).catch(()=>null)
  label.textContent=result?.ok?'Saved · Ask your AI “What is my WebBuddy selection called?”':'Connection failed · Run node setup.js and reload the extension'
