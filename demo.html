@@ -1,0 +1,205 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>WebBuddy • Typography study</title>
+<style>
+  body {
+    margin: 0 4vw;
+    color: #352120;
+    background: #f5f0e7;
+    font: 14px system-ui;
+  }
+  header,
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid;
+    padding: 22px 0;
+    gap: 16px;
+  }
+  header {
+    display: grid;
+    grid-template-columns: 1fr 365.6px 1fr;
+  }
+  header strong {
+    font-size: 18px;
+    letter-spacing: -0.05em;
+  }
+  header > span, footer span {
+    text-align: right;
+  }
+  .bar {
+    background: #352120;
+    border-radius: 24px;
+    width: min(365.6px, 100%);
+    justify-self: center;
+  }
+  .tools {
+    height: 46px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    padding: 0 7px;
+    color: #f0f0f0;
+    font: 500 12px/1.3 "Pretendard KR", "Helvetica Neue", Helvetica, "Pretendard Variable", Arial, sans-serif;
+  }
+  .tools button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    border: none;
+    border-radius: 18px;
+    height: 34px;
+    padding: 0 3px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .tools button:hover {
+    background: #ffffff24;
+  }
+  .tools button:focus-visible {
+    outline: 2px solid #ffc7a6;
+    outline-offset: 1px;
+  }
+  .tools button[aria-pressed="true"] {
+    background: #f5f0e7;
+    color: #352120;
+  }
+  .tools b {
+    font: 18px/1 Georgia, serif;
+  }
+  .tools [data-face="sans"] b, h1[data-face="sans"] {
+    font-family: Arial, sans-serif;
+  }
+  .divider {
+    height: 16px;
+    width: 1px;
+    background: #ffffff50;
+  }
+  .tools svg {
+    width: 14px;
+    height: 14px;
+  }
+  @media (max-width: 900px) {
+    header {
+      grid-template-columns: auto 1fr;
+    }
+    .bar {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    header > span, footer {
+      font-size: 12px;
+    }
+    footer span {
+      max-width: 60%;
+    }
+  }
+  @media (max-width: 370px) {
+    .tools button { gap: 3px; }
+    .tools { gap: 2px; }
+  }
+  h1 {
+    font: normal 17vw/0.88 Georgia;
+    letter-spacing: -0.075em;
+    margin: 0;
+    color: #902f23;
+    animation: rise 4s ease-in-out infinite alternate;
+  }
+  main {
+    overflow: hidden;
+    padding: 2vw 0 4vw;
+    margin: 6vh 0;
+  }
+  i {
+    display: block;
+    text-align: right;
+    padding-right: 2vw;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(12%);
+      opacity: 0.65;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    h1:not(.enabled) {
+      animation: none;
+    }
+  }
+</style>
+<header>
+  <strong>WebBuddy</strong>
+  <div class="bar">
+    <div class="tools" role="group" aria-label="Typography and motion">
+      <button data-face="serif" aria-pressed="true"><b aria-hidden="true">Aa</b>Serif</button>
+      <button data-face="sans" aria-pressed="false"><b aria-hidden="true">Aa</b>Sans</button>
+      <span class="divider"></span>
+      <button id="motion">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path/></svg>
+        <span>Play</span>
+      </button>
+      <button id="replay">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 2v5h5M2.2 7a6 6 0 1 1 1.4 5"/>
+        </svg>
+        Replay
+      </button>
+    </div>
+  </div>
+  <span>A buddy for every web developer.</span>
+</header>
+<main>
+  <h1>Autumn<i>Winter</i></h1>
+</main>
+<footer>
+  01 / TYPE STUDY <span>Click the WebBuddy extension, then select Autumn.</span>
+</footer>
+<script>
+  const title = document.querySelector("h1");
+  const faces = document.querySelectorAll("button[data-face]");
+  for (const button of faces) {
+    button.onclick = () => {
+      title.dataset.face = button.dataset.face;
+      for (const choice of faces) choice.setAttribute("aria-pressed", choice === button);
+    };
+  }
+  const motion = document.querySelector("#motion");
+  function updateMotion() {
+    const running = title.getAnimations()[0]?.playState === "running";
+    motion.querySelector("span").textContent = running ? "Pause" : "Play";
+    motion.querySelector("path").setAttribute("d", running
+      ? "M3 2h3v12H3zM10 2h3v12h-3z"
+      : "M4 2l10 6-10 6z");
+  }
+  function play(restart) {
+    title.classList.add("enabled");
+    const animation = title.getAnimations()[0];
+    if (restart) animation.currentTime = 0;
+    animation.play();
+    updateMotion();
+  }
+  motion.onclick = () => {
+    const animation = title.getAnimations()[0];
+    if (animation?.playState === "running") {
+      animation.pause();
+      updateMotion();
+    } else play(false);
+  };
+  document.querySelector("#replay").onclick = () => play(true);
+  matchMedia("(prefers-reduced-motion: reduce)").onchange = () => {
+    title.classList.remove("enabled");
+    updateMotion();
+  };
+  updateMotion();
+</script>

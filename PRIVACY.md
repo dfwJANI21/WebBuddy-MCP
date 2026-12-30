@@ -1,0 +1,3 @@
+# WebBuddy inspection
+Click to save computed CSS, site origin, classes, IDs, layout and nested motion. Shift-click also saves a JPEG of the visible rectangle including overlapping content. Avoid sensitive pages. The browser temporarily captures the visible tab to crop locally. Only the most recent selection is stored in selection.json. Delete it to clear. MCP clients and AI providers can receive these details and images.
+inspect_page opens a requested HTTPS URL in fresh Chrome and returns two visible crops and sampled styles to the client. Use trusted public URLs only. No signed-in profile is shared.

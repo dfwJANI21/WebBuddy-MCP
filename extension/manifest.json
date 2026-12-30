@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "WebBuddy",
+  "version": "0.1.0",
+  "description": "A buddy for every web developer. Pick an element for your AI assistant.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging"
+  ],
+  "commands":{"_execute_action":{"suggested_key":{"default":"Alt+Shift+B"}}},
+  "action": {
+    "default_title": "WebBuddy • Pick an element"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAi5RR3IqF1Be2cYwkfb8Ap8v1wJR2cePZn9oTnau8Y7bgbvaaRaXEr4bW4CKiOVlj/bhyBih1cmf1P+OzVG1CLaAAtSealOarxvuwRA6Iojs6mdezryt+wnylxl8JKf96EoqcTll/im80dqm/zgNzf/jxBPGkxadp0UtBSq7VrxO8b1k95Sunty+EzcNDEhrBHPZ0Zv7oDiscJ9vUIk0T5QuYN2TAxpc4eAqAb/BEkvRM2B5IxzUTynoWnMQ3My84lPBskztYch9iqBU6p/Yh2J/KtXDdTt57yEqsSfXui5o9TtNEuB2O0thcQdvXOacdsTevCVMpYtqncj5Q+jQdrQIDAQAB"
+}
