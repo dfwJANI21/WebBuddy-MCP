@@ -9,3 +9,11 @@ Use Node.js 22+ and Git. From this folder run **npm ci** and **node setup.js**. 
 
 
 Open chrome://extensions or edge://extensions, enable Developer mode, choose Load unpacked and select the extension folder. Pin WebBuddy. Reload the extension here after changes.
+
+
+## Connect your assistant
+
+In PowerShell run the line for your client from the project folder. Restart the client afterwards.
+
+    codex mcp add webbuddy -- node (Resolve-Path server.js).Path
+    claude mcp add --scope user webbuddy -- node (Resolve-Path server.js).Path
