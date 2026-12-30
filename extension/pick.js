@@ -12,7 +12,7 @@
  function on(type,fn){window.addEventListener(type,fn,{capture:true,signal:control.signal})}
  on('keydown',e=>{if(e.key==='Escape')stop()})
  on('pointermove',e=>{
- const el=e.target,r=el.getBoundingClientRect()
+ const el=e.composedPath()[0],r=el.getBoundingClientRect()
  Object.assign(box.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})
  label.textContent='WebBuddy  /  '+el.localName+'  ·  '+Math.round(r.width)+' × '+Math.round(r.height)+'  ·  '+getComputedStyle(el).fontSize+'  ·  Esc'
  })
