@@ -22,3 +22,8 @@ In PowerShell run the line for your client from the project folder. Restart the 
 ## Try the demo
 
 Run **node demo.js** and open http://127.0.0.1:47831. Use Alt+Shift+B or the extension icon, then click Autumn. Escape cancels. Ask “Use WebBuddy to explain the typography and motion of my selection. Which details are measured and which are inferred?”
+
+
+## Limits
+
+Inspects the top document on normal web pages. Browser settings, closed shadow roots and embedded frame contents are unavailable. Motion is a snapshot of up to six browser animations with five sampled keyframes each. Scripted effects may only show current transforms. Hover or click handlers on the page can still run.
