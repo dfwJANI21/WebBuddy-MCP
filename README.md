@@ -6,3 +6,6 @@ A buddy for every web developer. Select a rendered element and ask Codex or Clau
 ## Setup
 
 Use Node.js 22+ and Git. From this folder run **npm ci** and **node setup.js**. The second command registers a native messaging host under your Windows account. Keep this folder in place or rerun setup and update client paths after moving it.
+
+
+Open chrome://extensions or edge://extensions, enable Developer mode, choose Load unpacked and select the extension folder. Pin WebBuddy. Reload the extension here after changes.
