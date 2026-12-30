@@ -1,43 +1,103 @@
-# WebBuddy
+# WebBuddy MCP
 
-A buddy for every web developer. Select a rendered element and ask Codex or Claude Code to name the design technique and explain the evidence. Windows preview for Chrome and Edge.
+Inspect websites from Codex or Claude Code. Ask about typography, layout, CSS and motion, or pick an element in your browser and share a screenshot.
 
+| I want to… | MCP tool | Setup |
+| --- | --- | --- |
+| Inspect a public HTTPS URL or CSS selector | `inspect_page` | Google Chrome and steps 1–3 |
+| Inspect my current tab or localhost | `get_selection` | Chrome or Edge, steps 1–2 and the [browser picker](#optional-browser-picker) |
 
-## Setup
+## 1. Install on Windows
 
-Use Node.js 22+ and Git. From this folder run **npm ci** and **node setup.js**. The second command registers a native messaging host under your Windows account. Keep this folder in place or rerun setup and update client paths after moving it.
+Install [Node.js 22+](https://nodejs.org/en/download), [Git for Windows](https://git-scm.com/download/win) and either the Codex CLI or Claude Code. Open **PowerShell** in the folder where you want to keep WebBuddy.
 
+```powershell
+git clone https://github.com/dfwJANI21/WebBuddy-MCP.git
+cd WebBuddy-MCP
+npm.cmd ci
+```
 
-Open chrome://extensions or edge://extensions, enable Developer mode, choose Load unpacked and select the extension folder. Pin WebBuddy. Reload the extension here after changes.
+Keep this folder in place. Your assistant will start the MCP server from here automatically.
 
+## 2. Connect your assistant
 
-## Connect your assistant
+Run **one block** below in the same PowerShell window, inside `WebBuddy-MCP`. The first command registers the server. The second shows the saved configuration.
 
-In PowerShell run the line for your client from the project folder. Restart the client afterwards.
+### Codex
 
-    codex mcp add webbuddy -- node (Resolve-Path server.js).Path
-    claude mcp add --scope user webbuddy -- node (Resolve-Path server.js).Path
+```powershell
+codex mcp add webbuddy -- node (Resolve-Path .\server.js).Path
+codex mcp get webbuddy
+```
 
+### Claude Code
 
-## Try the demo
+```powershell
+claude mcp add --transport stdio --scope user webbuddy -- node (Resolve-Path .\server.js).Path
+claude mcp get webbuddy
+```
 
-Run **node demo.js** and open http://127.0.0.1:47831. Use Alt+Shift+B or the extension icon, then click Autumn. Escape cancels. Ask “Use WebBuddy to explain the typography and motion of my selection. Which details are measured and which are inferred?”
+Check that the output points to your copy of `server.js`. **Restart your assistant and open a new chat** to load both tools. You can close PowerShell.
 
+## 3. Test URL inspection
 
-## Inspect a component
+With Google Chrome installed, paste this into your assistant's chat.
 
-Click for computed CSS and a motion summary. Shift-click to include a screenshot of the visible area. Press Escape to dismiss the result.
+> Use WebBuddy's inspect_page tool on https://www.deadwater.fr/ with the CSS selector `section-hero h2`. Report the font family, size, weight and line height.
 
-With Google Chrome installed, ask your MCP client to use **inspect_page** with a public HTTPS URL and an optional CSS selector. It opens a fresh Chrome session and returns two screenshots of the visible portion of the first match, plus measurements. Set width (320 to 2400 pixels) and waitMs (0 to 10000 milliseconds) to adjust the viewport and initial delay.
+A successful call returns measurements and two screenshots. Your assistant may summarize the images. WebBuddy opens a fresh Chrome session without your current tabs or sign-ins. No extension is needed for this test.
 
-## Limits
+Try comparing the same heading at 390 and 1440 pixels. The optional `width` accepts 320–2400 pixels and `waitMs` accepts 0–10000 milliseconds.
 
-Inspects the top document on normal web pages. Browser settings, closed shadow roots and embedded frame contents are unavailable. WebBuddy reports up to 24 animations with six keyframes each. It samples up to 150 elements over roughly 0.8 seconds and returns detailed styles for the first 17. Canvas rendering, delayed motion and interaction effects may be missed. CSS reflects computed values. Hover or click handlers on the page can still run.
+## Optional browser picker
 
+Use this for a local development site or an element in your current browser tab.
 
-See [privacy and retention](PRIVACY.md). If you see Connection failed, run node setup.js from this directory, reload the unpacked extension and retry. N/A usually means the browser blocked injection.
+1. From the **WebBuddy-MCP** folder in PowerShell, run `node .\setup.js`. This creates `host.cmd` and `host.json` and registers the browser bridge for your Windows account.
+2. Enter `chrome://extensions` or `edge://extensions` in the address bar.
+3. Enable **Developer mode**, click **Load unpacked** and select the **extension** subfolder printed by setup. Pin WebBuddy to your toolbar.
+4. Open a webpage. To try the included demo, run `node .\demo.js` and open [the local demo](http://127.0.0.1:47831/). Keep that terminal open during the demo. Press Ctrl+C when finished.
+5. Click the WebBuddy icon or press **Alt+Shift+B**. Hover over an element and click to save its styles and motion. **Shift-click** also saves a visible screenshot crop. Press **Esc** to dismiss the picker.
+6. When you see **Saved**, ask your assistant the following question.
 
+> Use WebBuddy's get_selection tool. Explain the typography and motion of my last pick, then show the CSS. Which details were measured and which were inferred?
 
-## Remove
+Each pick replaces `selection.json` in the project folder. Screenshots can include overlapping content. Avoid sensitive pages and read [how data is stored and shared](PRIVACY.md).
 
-Remove the extension in your browser. Run codex mcp remove webbuddy and claude mcp remove webbuddy -s user for configured clients. In Registry Editor remove only the local.webbuddy.inspect subkey under HKCU\Software\Google\Chrome\NativeMessagingHosts and HKCU\Software\Microsoft\Edge\NativeMessagingHosts if its value points to this folder. Delete selection.json.
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| Command not recognized | Check `node -v`, `npm.cmd -v`, `git --version` and either `codex --version` or `claude --version`. Install the missing tool and reopen PowerShell. |
+| Cannot find server.js | Run `Test-Path .\server.js` in the cloned folder. It should return `True` before you register the server. |
+| Only get_selection appears | Update WebBuddy below, restart the assistant and open a new chat. |
+| Chrome executable missing | Install Google Chrome for URL inspection. Edge supports the manual picker. |
+| Selector times out | Omit the selector to inspect the whole page first. Pick a visible element in the main document. |
+| URL rejected | Use HTTPS without embedded credentials. For HTTP localhost pages, use the picker. |
+| No selection or connection failed | Run `node .\setup.js` again, reload the extension, refresh the page and pick again. |
+| Toolbar shows N/A | Try a regular webpage. Browser settings and other restricted pages block the picker. |
+
+## Update or remove
+
+To update, run these commands from the cloned folder, reload the extension if installed and restart your assistant.
+
+```powershell
+git pull --ff-only
+npm.cmd ci
+```
+
+To disconnect, use the command for your client.
+
+- Codex — `codex mcp remove webbuddy`
+- Claude Code — `claude mcp remove --scope user webbuddy`
+
+If you moved the folder, disconnect and repeat step 2. For the picker, rerun setup and load the extension from its new location.
+
+To uninstall the picker, remove the extension and delete `selection.json` to clear the last pick. In Registry Editor, remove only the `local.webbuddy.inspect` subkey under each path below after confirming its default value points to this installation's `host.json`.
+
+- `HKCU\Software\Google\Chrome\NativeMessagingHosts`
+- `HKCU\Software\Microsoft\Edge\NativeMessagingHosts`
+
+## Inspection limits
+
+WebBuddy samples up to 150 elements over roughly 0.8 seconds, reports detailed styles for the first 17 and records up to 24 animations with six keyframes each. Computed values may differ from authored CSS. Canvas effects, delayed motion and interactions can be missed. Page hover and click handlers may still run. Closed shadow roots and embedded frame contents are outside the inspection scope.
