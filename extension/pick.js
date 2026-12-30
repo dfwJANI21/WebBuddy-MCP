@@ -30,6 +30,6 @@
  label.textContent='Saving selection…'
  const result=await chrome.runtime.sendMessage(data).catch(()=>null)
  label.textContent=result?.ok?'Saved · Ask your AI “What is my WebBuddy selection called?”':'Connection failed · Run node setup.js and reload the extension'
- setTimeout(stop,4500)
+ setTimeout(()=>{if(globalThis.cancelBuddy===stop)stop()},4500)
  })
 })()
