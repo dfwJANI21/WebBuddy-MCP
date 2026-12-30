@@ -19,6 +19,10 @@ test('native message to MCP',async t=>{
  const p=spawnSync(process.execPath,[dir+'/host.js'],{input:Buffer.concat([h,b])})
  assert.equal(p.status,0,String(p.stderr))
  assert.deepEqual(JSON.parse(await get()).selection,value)
+ const next=Buffer.from(JSON.stringify({...value,tag:'h2'}))
+ h.writeUInt32LE(next.length)
+ spawnSync(process.execPath,[dir+'/host.js'],{input:Buffer.concat([h,next])})
+ assert.equal(JSON.parse(await get()).selection.tag,'h2')
  }finally{await c.close()}
 })
 
