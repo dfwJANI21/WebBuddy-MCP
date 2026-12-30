@@ -23,7 +23,7 @@
  control.abort();box.remove()
  const el=e.composedPath()[0],r=el.getBoundingClientRect(),s=getComputedStyle(el)
  const fields='fontFamily fontStyle fontStretch fontVariationSettings fontSize fontWeight lineHeight letterSpacing textTransform color backgroundColor display gridTemplateColumns gridTemplateRows alignItems justifyContent flexDirection position margin padding gap borderRadius borderWidth borderStyle borderColor boxShadow transform transformOrigin perspective objectFit objectPosition transition mixBlendMode'.split(' ')
- const data={tag:el.localName,site:location.hostname,viewport:[innerWidth,innerHeight],width:r.width,height:r.height,
+ const data={tag:el.localName,site:location.hostname,viewport:[innerWidth,innerHeight],bounds:[r.x,r.y],width:r.width,height:r.height,
  styles:Object.fromEntries(fields.map(k=>[k,s[k].slice(0,180)])),
  parent:el.parentElement?{display:getComputedStyle(el.parentElement).display,overflow:getComputedStyle(el.parentElement).overflow}:null,
  motion:el.getAnimations().slice(0,6).map(a=>({name:a.animationName?.slice(0,120),state:a.playState,delayMs:a.effect?.getTiming().delay,direction:a.effect?.getTiming().direction,durationMs:a.effect?.getComputedTiming().duration,easing:a.effect?.getTiming().easing,frames:a.effect?.getKeyframes?.().slice(0,5).map(f=>({easing:f.easing?.slice(0,120),opacity:f.opacity,transform:f.transform?.slice(0,120),offset:f.computedOffset}))}))}
