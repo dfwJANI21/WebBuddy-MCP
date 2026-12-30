@@ -21,3 +21,11 @@ test('native message to MCP',async t=>{
  assert.deepEqual(JSON.parse(await get()).selection,value)
  }finally{await c.close()}
 })
+
+
+test('reject oversized frames before reading payload',()=>{
+ const header=Buffer.alloc(4)
+ header.writeUInt32LE(65537)
+ const result=spawnSync(process.execPath,['host.js'],{input:header})
+ assert.match(String(result.stderr),/Oversized message/)
+})
