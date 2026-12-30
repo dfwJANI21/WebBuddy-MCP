@@ -1,5 +1,5 @@
 (()=>{
- if(globalThis.cancelBuddy){globalThis.cancelBuddy();return}
+ if(globalThis.cancelBuddy)globalThis.cancelBuddy()
  const host=document.createElement('div')
  host.style.cssText='all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important'
  const root=host.attachShadow({mode:'closed'})
