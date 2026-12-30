@@ -24,9 +24,15 @@ In PowerShell run the line for your client from the project folder. Restart the 
 Run **node demo.js** and open http://127.0.0.1:47831. Use Alt+Shift+B or the extension icon, then click Autumn. Escape cancels. Ask “Use WebBuddy to explain the typography and motion of my selection. Which details are measured and which are inferred?”
 
 
+## Inspect a component
+
+Click for computed CSS and a motion summary. Shift-click to include a screenshot of the visible area. Press Escape to dismiss the result.
+
+With Google Chrome installed, ask your MCP client to use **inspect_page** with a public HTTPS URL and an optional CSS selector. It opens a fresh Chrome session and returns two screenshots of the visible portion of the first match, plus measurements. Set width (320 to 2400 pixels) and waitMs (0 to 10000 milliseconds) to adjust the viewport and initial delay.
+
 ## Limits
 
-Inspects the top document on normal web pages. Browser settings, closed shadow roots and embedded frame contents are unavailable. Motion is a snapshot of up to six browser animations with five sampled keyframes each. Scripted effects may only show current transforms. Hover or click handlers on the page can still run.
+Inspects the top document on normal web pages. Browser settings, closed shadow roots and embedded frame contents are unavailable. WebBuddy reports up to 24 animations with six keyframes each. It samples up to 150 elements over roughly 0.8 seconds and returns detailed styles for the first 17. Canvas rendering, delayed motion and interaction effects may be missed. CSS reflects computed values. Hover or click handlers on the page can still run.
 
 
 See [privacy and retention](PRIVACY.md). If you see Connection failed, run node setup.js from this directory, reload the unpacked extension and retry. N/A usually means the browser blocked injection.
