@@ -22,7 +22,7 @@
  e.preventDefault();e.stopImmediatePropagation()
  control.abort();box.remove()
  const el=e.composedPath()[0],r=el.getBoundingClientRect(),s=getComputedStyle(el)
- const fields='fontFamily fontStyle fontStretch fontVariationSettings fontSize fontWeight lineHeight letterSpacing textTransform color backgroundColor display position margin padding gap borderRadius transform transition mixBlendMode'.split(' ')
+ const fields='fontFamily fontStyle fontStretch fontVariationSettings fontSize fontWeight lineHeight letterSpacing textTransform color backgroundColor display gridTemplateColumns gridTemplateRows alignItems justifyContent flexDirection position margin padding gap borderRadius transform transition mixBlendMode'.split(' ')
  const data={tag:el.localName,site:location.hostname,viewport:[innerWidth,innerHeight],width:r.width,height:r.height,
  styles:Object.fromEntries(fields.map(k=>[k,s[k].slice(0,180)])),
  parent:el.parentElement?{display:getComputedStyle(el.parentElement).display,overflow:getComputedStyle(el.parentElement).overflow}:null,
