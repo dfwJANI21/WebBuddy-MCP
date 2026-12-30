@@ -1,0 +1,6 @@
+node_modules/
+selection.json
+selection-*.tmp
+host.cmd
+host.json
+test-*/
