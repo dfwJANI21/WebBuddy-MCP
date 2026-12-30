@@ -7,7 +7,13 @@ import fs from "node:fs";
 test("native message to MCP", async (t) => {
   const dir = fs.mkdtempSync("./test-");
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
-  for (const f of ["host.js", "server.js", "storage.js"])
+  fs.mkdirSync(dir + "/extension");
+  for (const f of [
+    "host.js",
+    "server.js",
+    "storage.js",
+    "extension/inspect.js",
+  ])
     fs.copyFileSync(f, dir + "/" + f);
   const c = new Client({ name: "test", version: "1" });
   await c.connect(
@@ -43,7 +49,7 @@ test("native message to MCP", async (t) => {
 
 test("reject oversized frames before reading payload", () => {
   const header = Buffer.alloc(4);
-  header.writeUInt32LE(65537);
+  header.writeUInt32LE(2097153);
   const result = spawnSync(process.execPath, ["host.js"], { input: header });
   assert.match(String(result.stderr), /Oversized message/);
 });
@@ -53,4 +59,40 @@ test("reject truncated frames", () => {
     input: Buffer.from([4, 0, 0, 0, 1]),
   });
   assert.match(String(result.stderr), /Incomplete frame/);
+});
+
+test("detect child animation and JS movement", async () => {
+  await import("./extension/inspect.js");
+  Object.assign(globalThis, {
+    innerWidth: 800,
+    innerHeight: 600,
+    location: { origin: "https://example.org" },
+    getComputedStyle: () => ({ getPropertyValue: () => "" }),
+  });
+  let x = 0;
+  const child = {
+    localName: "span",
+    classList: [],
+    getBoundingClientRect: () => ({ x: x++ }),
+  };
+  const root = {
+    ...child,
+    localName: "section",
+    querySelectorAll: () => [child],
+    getAnimations: ({ subtree }) =>
+      subtree
+        ? [
+            {
+              effect: {
+                target: child,
+                getTiming: () => ({}),
+                getKeyframes: () => [],
+              },
+            },
+          ]
+        : [],
+  };
+  const result = await globalThis.inspectBuddy(root);
+  assert.equal(result.motion[0].target, 1);
+  assert.ok(result.changes.some((c) => c.index === 1 && c.property === "x"));
 });

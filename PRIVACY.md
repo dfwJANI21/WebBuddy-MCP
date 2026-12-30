@@ -1,6 +1,3 @@
-# Data handling
-
-The extension captures geometry, tag name, computed style fields and animation metadata on click. It does not request page text, form values, screenshots or full URLs. CSS names may contain identifying details. Use the picker on pages you trust.
-
-
-The latest pick replaces selection.json beside server.js. Delete that file to clear it. All connected clients share this snapshot. When a client reads it, its AI provider may receive the data. Deleting the file does not remove chat history. Avoid syncing the folder.
+# WebBuddy inspection
+Click to save computed CSS, site origin, classes, IDs, layout and nested motion. Shift-click also saves a JPEG of the visible rectangle including overlapping content. Avoid sensitive pages. The browser temporarily captures the visible tab to crop locally. Only the most recent selection is stored in selection.json. Delete it to clear. MCP clients and AI providers can receive these details and images.
+inspect_page opens a requested HTTPS URL in fresh Chrome and returns two visible crops and sampled styles to the client. Use trusted public URLs only. No signed-in profile is shared.
