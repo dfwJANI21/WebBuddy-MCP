@@ -7,6 +7,7 @@
  document.documentElement.append(host)
  const box=root.querySelector('div'),label=root.querySelector('aside')
  const control=new AbortController()
+ on('pagehide',stop)
  function stop(){control.abort();host.remove();delete globalThis.cancelBuddy}
  globalThis.cancelBuddy=stop
  function on(type,fn){window.addEventListener(type,fn,{capture:true,signal:control.signal})}
