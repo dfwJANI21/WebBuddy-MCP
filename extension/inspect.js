@@ -38,6 +38,7 @@ globalThis.inspectBuddy = async function (
     ...describe(el),
     viewport: [innerWidth, innerHeight],
     origin: location.origin,
+    reducedMotion: globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
   };
   data.css =
     ".selection {\n" +

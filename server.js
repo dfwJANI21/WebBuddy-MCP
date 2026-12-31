@@ -39,6 +39,7 @@ server.registerTool(
       url: z.string().url(),
       selector: z.string().default("body"),
       width: z.number().int().min(320).max(2400).default(1440),
+      reducedMotion: z.boolean().default(false),
       action: z.enum(["observe", "hover", "scroll"]).default("observe"),
       scrollBy: z.number().int().min(-4000).max(4000).default(600),
       durationMs: z.number().int().min(200).max(8000).default(822),

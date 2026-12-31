@@ -73,6 +73,7 @@ export async function inspect(browser, options) {
     const page = await browser.newPage({
       viewport: { width, height: 900 },
       acceptDownloads: false,
+      reducedMotion: options.reducedMotion ? "reduce" : "no-preference",
     });
     try {
       page.setDefaultTimeout(12000);
