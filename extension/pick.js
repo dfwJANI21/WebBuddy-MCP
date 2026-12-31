@@ -11,7 +11,9 @@
     label = root.querySelector("aside");
   const control = new AbortController();
   on("pagehide", stop);
+  let timer;
   function stop() {
+    clearInterval(timer);
     control.abort();
     host.remove();
     delete globalThis.cancelBuddy;
@@ -63,26 +65,41 @@
     const result = await chrome.runtime.sendMessage(data).catch(() => null);
     if (globalThis.cancelBuddy !== stop) return;
     document.documentElement.append(host);
+    root.prepend(box);
+    box.style.background="transparent";
+    box.style.boxShadow="0 0 0 9999px #15112b66";
     label.style.cssText =
       "pointer-events:auto;max-height:60vh;overflow:auto;width:min(600px,85vw);bottom:12px";
-    label.textContent =
-      (result?.ok ? "Saved" : "Save failed") +
-      " · " +
-      data.motion.length +
-      " animations · " +
-      data.changes.length +
-      " changes · Esc to close";
+    label.replaceChildren();
+    const status=document.createElement("strong");
+    const details=document.createElement("details");
+    const summary=document.createElement("summary");
+    summary.textContent=(result?.ok?"Saved":"Save failed")+" · CSS & motion · "+data.motion.length+" animations · "+data.changes.length+" changes";
+    summary.style.cssText="cursor:pointer;margin-top:8px;color:#c5ff83";
+    details.append(summary);
+    label.append(status,details);
+    const update=()=>{
+      if(!el.isConnected||!host.isConnected){stop();return;}
+      const rect=el.getBoundingClientRect();
+      Object.assign(box.style,{left:rect.x+"px",top:rect.y+"px",width:rect.width+"px",height:rect.height+"px"});
+      const style=getComputedStyle(el);
+      status.textContent="Live · "+el.localName+" · "+Math.round(rect.width)+" × "+Math.round(rect.height)+" · "+style.fontSize+" · opacity "+Number(style.opacity).toFixed(2)+" · Esc";
+      label.style.top=rect.top>innerHeight/2?"12px":"auto";
+      label.style.bottom=rect.top>innerHeight/2?"auto":"12px";
+    };
+    timer=setInterval(update,100);
+    update();
     if (result?.preview) {
       const img = document.createElement("img");
       img.src = result.preview;
       img.style.cssText =
         "display:block;max-width:100%;max-height:26vh;margin:10px auto";
-      label.append(img);
+      details.append(img);
     } else if (e.shiftKey) label.append(" · Screenshot unavailable");
     const pre = document.createElement("pre");
     pre.style.whiteSpace = "pre-wrap";
     pre.textContent = data.css;
-    label.append(pre);
+    details.append(pre);
     window.addEventListener("keydown", function close(e) {
       if (e.key === "Escape" || !host.isConnected) {
         window.removeEventListener("keydown", close);
