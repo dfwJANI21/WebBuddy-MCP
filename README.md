@@ -162,3 +162,11 @@ To uninstall the picker, remove the extension and delete `selection.json` to cle
 ## Inspection limits
 
 WebBuddy samples up to 150 elements over roughly 0.8 seconds by default, reports detailed styles for the first 17 and records up to 24 animations with six keyframes each. The raw log stops at 100 changes. The movingLayers summary covers the full window. Computed values may differ from authored CSS. Canvas effects, delayed motion and interactions can be missed. Page hover and click handlers may still run. Closed shadow roots and embedded frame contents are outside the inspection scope.
+
+### Reading the new reports
+
+- **Design DNA** inspects up to 1,500 DOM elements and lists up to 16 common values per style category. Counts reflect occurrences, including individual margin and padding sides. CSS variables come from the selected root. Rendered font choices can differ from CSS stacks.
+- **Motion trace** records 3–8 full viewport frames over a requested 400–8,000 ms. Timing is approximate. A track like `▁▅█` shows values normalized to that track's range. A dot marks a missing value. All surrounding page content can appear in the frames.
+- **Visual comparison** accepts `url`, `otherUrl`, `selector` and optional `otherSelector`. It aligns visible crops at the upper left and marks pixels pink when any RGB channel changes by more than `tolerance` (default 16). Unmatched edges count as changes. It attempts to pause browser animations at their start. JavaScript, video and varying content may still affect the result.
+
+Run `npm.cmd test` for unit and MCP tests and `npm.cmd run test:browser` for Chrome tests.
