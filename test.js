@@ -11,6 +11,7 @@ test("native message to MCP", async (t) => {
   for (const f of [
     "host.js",
     "server.js",
+    "measure.js",
     "storage.js",
     "extension/inspect.js",
   ])
