@@ -94,6 +94,9 @@ export async function inspect(browser, options) {
       baselineChanges: differences(baseline, other.baseline),
       frameCount: other.images.length,
       actionChanges: other.data.styleChanges,
+      movingLayers:other.data.movingLayers.map(layer=>({...layer,selector:other.data.layers[layer.index]})),
+      animations:other.data.motion.map(m=>({name:m.name,target:other.data.layers[m.target],timing:m.timing})),
+      scrollPositions:other.data.samples.map(sample=>sample.scrollY),
       note: other.data.note,
     };
     images.push(...other.images);
