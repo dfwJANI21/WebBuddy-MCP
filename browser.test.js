@@ -211,3 +211,16 @@ test("motion trace pairs each frame with measured scroll position", async () => 
   assert.equal(data.timeline.at(-1).scrollY - data.timeline[0].scrollY, 400);
   assert.ok(data.timeline[2].ms >= 390);
 });
+
+test("record a continuously moving element without waiting for stability", async () => {
+  const markup =
+    "<style>@keyframes drift{to{transform:translateY(120px)}}section{animation:drift 1s infinite alternate linear}</style><section>Moving</section>";
+  const result = await motion(browser, {
+    ...sample(markup),
+    frames: 3,
+    action: "observe",
+    durationMs: 450,
+  });
+  assert.equal(result.content.length, 4);
+  assert.ok(JSON.parse(result.content[0].text).timeline[0].animations.length);
+});

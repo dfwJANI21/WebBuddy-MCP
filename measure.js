@@ -35,14 +35,7 @@ export async function measure(
 ) {
   const node = page.locator("css=" + selector).first();
   await node.waitFor({ state: "visible" });
-  // Preserve the current scroll position for tall sections already on screen.
-  const visible = await node.evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return (
-      r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth
-    );
-  });
-  if (!visible) await node.scrollIntoViewIfNeeded();
+  await reveal(node);
   await page.waitForTimeout(waitMs);
   const first = await capture(page, node);
   if (!first)
@@ -112,4 +105,23 @@ export async function inspect(browser, options) {
     images.push(...other.images);
   }
   return { content: [{ type: "text", text: JSON.stringify(data) }, ...images] };
+}
+
+export async function reveal(node) {
+  // Waiting for a stable bounding box would time out on looping animations.
+  await node.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    if (
+      r.bottom <= 0 ||
+      r.right <= 0 ||
+      r.top >= innerHeight ||
+      r.left >= innerWidth
+    ) {
+      el.scrollIntoView({
+        block: "center",
+        inline: "nearest",
+        behavior: "instant",
+      });
+    }
+  });
 }

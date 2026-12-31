@@ -1,7 +1,7 @@
 import { timelineTracks } from "./timeline.js";
 import { designDNA } from "./design.js";
 import { comparePixels } from "./visual.js";
-import { differences } from "./measure.js";
+import { differences, reveal } from "./measure.js";
 
 const image = (buf) => ({
   type: "image",
@@ -23,7 +23,7 @@ async function visit(browser, options, run) {
     await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
     const node = page.locator("css=" + selector).first();
     await node.waitFor({ state: "visible" });
-    if (selector !== "body") await node.scrollIntoViewIfNeeded();
+    await reveal(node);
     await page.waitForTimeout(waitMs);
     return await run(page, node);
   } finally {
