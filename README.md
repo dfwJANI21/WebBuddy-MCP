@@ -1,11 +1,22 @@
 # WebBuddy MCP
 
-Inspect websites from Codex or Claude Code. Ask about typography, layout, CSS and motion, or pick an element in your browser and share a screenshot.
+Ask Codex or Claude Code what changed between two designs, how a heading moves, or which styles repeat across a page. WebBuddy measures the page in Chrome and returns evidence your assistant can use.
 
-| I want to… | MCP tool | Setup |
+| Before · Serif | After · Sans |
+| --- | --- |
+| ![Autumn Winter in the demo's serif setting](docs/images/serif.png) | ![The same demo with condensed SVG lettering and a tagline](docs/images/sans.png) |
+
+Switching the demo from Serif to Sans changed **34.506% of pixels** in these 1200 × 820 captures. The same page, viewport and reduced motion preference were used for both. [See the changed pixels in pink](docs/images/difference.png) or run `node docs/capture.js` from the repository to repeat the comparison. Fonts and rendering can vary by machine.
+
+## What can I ask?
+
+| Task | MCP tool | Example |
 | --- | --- | --- |
-| Inspect a public HTTPS URL or CSS selector | `inspect_page` | Google Chrome and steps 1–3 |
-| Inspect my current tab or localhost | `get_selection` | Chrome or Edge, steps 1–2 and the [browser picker](#optional-browser-picker) |
+| Understand a layout | `design_dna` | Which type sizes, colors and spacing values repeat in this section? |
+| Inspect one component | `inspect_page` | What changes when I hover over the main button? |
+| Track movement | `motion_trace` | Show five frames as the header scrolls through 600px. |
+| Compare two implementations | `compare_pages` | Compare the hero on these two URLs and highlight the changes. |
+| Explain a browser selection | `get_selection` | What technique did the designer use for the element I picked? |
 
 ## 1. Install on Windows
 
