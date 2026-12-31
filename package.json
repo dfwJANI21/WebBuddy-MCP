@@ -1,7 +1,6 @@
 {
   "name": "webbuddy-mcp",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.1.0",
   "description": "Measure rendered websites, motion and component differences with MCP",
   "main": "server.js",
   "scripts": {
@@ -14,6 +13,7 @@
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
+    "jsonc-parser": "^3.3.1",
     "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
     "zod": "^3.25.76"
@@ -38,11 +38,20 @@
     "demo.js",
     "demo.html",
     "PRIVACY.md",
-    "extension",
-    "skills",
-    "timeline.js"
+    "timeline.js",
+    "cursor.js",
+    "extension/background.js",
+    "extension/inspect.js",
+    "extension/manifest.json",
+    "extension/pick.js",
+    "skills/webbuddy/SKILL.md",
+    "skills/webbuddy/agents/openai.yaml"
   ],
   "engines": {
     "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dfwJANI21/WebBuddy-MCP.git"
   }
 }
