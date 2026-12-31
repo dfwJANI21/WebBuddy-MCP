@@ -158,3 +158,14 @@ test("summary keeps late motion when raw changes hit the cap", async (t) => {
   assert.equal(data.movingLayers.length, 125);
   assert.ok(data.movingLayers.at(-1).properties.includes("opacity"));
 });
+
+import {profile,compare,motion} from "./reports.js";
+const sample=(markup)=>({...options,width:640,url:"data:text/html,"+encodeURIComponent(markup)});
+test("design profile counts rendered text and omits private content",async()=>{
+ const result=await profile(browser,sample("<section style='--brand:#c04030;--secret:hidden;display:grid'><b>private</b><b>copy</b><canvas></canvas></section>"));
+ const data=JSON.parse(result.content[0].text);
+ assert.equal(data.typography[0].count,2);
+ assert.equal(data.assets.canvas,1);
+ assert.equal(data.cssVariables["--brand"],"#c04030");
+ assert.doesNotMatch(result.content[0].text,/private|secret/);
+});
