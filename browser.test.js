@@ -169,3 +169,12 @@ test("design profile counts rendered text and omits private content",async()=>{
  assert.equal(data.cssVariables["--brand"],"#c04030");
  assert.doesNotMatch(result.content[0].text,/private|secret/);
 });
+
+test("equal crops have zero difference and solid color changes affect all pixels",async()=>{
+ const box=color=>sample("<style>section{height:70px;background:"+color+"}</style><section></section>");
+ for(const [color,percent] of [["red",0],["blue",100]]){
+  const result=await compare(browser,{...box("red"),otherUrl:box(color).url});
+  assert.equal(JSON.parse(result.content[0].text).pixels.percent,percent);
+  assert.equal(result.content.length,4);
+ }
+});
