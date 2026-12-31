@@ -47,15 +47,11 @@ export async function measure(
     throw Error(
       "The selected element is outside the viewport. Try a visible parent.",
     );
-  const styles = () =>
-    node.evaluate((el) => {
-      const s = getComputedStyle(el);
-      return Object.fromEntries(
-        Array.from(s)
-          .filter((k) => !k.startsWith("--"))
-          .map((k) => [k, s.getPropertyValue(k).slice(0, 160)]),
-      );
-    });
+  const styles = () => node.evaluate(el => {
+    const s = getComputedStyle(el);
+    const fields = "display position width height margin padding gap flex-direction align-items justify-content grid-template-columns overflow font-family font-size font-weight font-style line-height letter-spacing text-align text-transform color background-color border border-radius box-shadow transform transform-origin opacity filter clip-path mix-blend-mode transition animation object-fit z-index".split(" ");
+    return Object.fromEntries(fields.map(k=>[k,s.getPropertyValue(k).slice(0,160)]));
+  });
   const before = await styles();
   if (action === "hover") await node.hover({ timeout: 4000 });
   const data = await node.evaluate(globalThis.inspectBuddy, {

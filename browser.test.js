@@ -50,3 +50,11 @@ test("read active GSAP tweens and ScrollTrigger progress",async t=>{
   assert.ok(data.gsap.tweens.some(t=>t.durationSec===4 && t.targets.includes(1)));
   assert.ok(Math.abs(data.gsap.triggers[0].progress-.5)<.01);
 });
+
+test("responsive comparisons include shorthand spacing and both crops per width",async ()=>{
+  const html="<style>section{padding:20px}@media(max-width:500px){section{padding:8px}}</style><section>Width</section>";
+  const result=await inspect(browser,{...options,width:1280,compareWidth:390,url:"data:text/html,"+encodeURIComponent(html)});
+  const diff=JSON.parse(result.content[0].text).comparison;
+  assert.equal(result.content.length,5);
+  assert.deepEqual(diff.baselineChanges.padding,{before:"20px",after:"8px"});
+});
