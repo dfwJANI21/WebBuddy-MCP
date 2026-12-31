@@ -117,3 +117,13 @@ test("timeline tracks preserve missing frames and independent ranges",async()=>{
  const tracks=timelineTracks(points);
  assert.deepEqual(tracks.map(t=>t.plot),["▁▅█","·▁█"]);
 });
+
+test("unequal crop extents count only pixels present in either input",async()=>{
+ const {PNG}=await import("pngjs");
+ const {comparePixels}=await import("./visual.js");
+ const blank=(width,height)=>PNG.sync.write(new PNG({width,height}));
+ const report=comparePixels(blank(3,1),blank(1,3));
+ assert.equal(report.total,5);
+ assert.equal(report.changed,4);
+ assert.equal(report.percent,80);
+});
