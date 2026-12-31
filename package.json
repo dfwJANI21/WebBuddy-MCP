@@ -39,7 +39,8 @@
     "demo.html",
     "PRIVACY.md",
     "extension",
-    "skills"
+    "skills",
+    "timeline.js"
   ],
   "engines": {
     "node": ">=22"

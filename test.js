@@ -11,7 +11,7 @@ test("native message to MCP", async (t) => {
   for (const f of [
     "host.js",
     "server.js",
-    "measure.js","register.js","reports.js","visual.js","design.js",
+    "measure.js","register.js","reports.js","visual.js","design.js","timeline.js",
     "storage.js",
     "extension/inspect.js",
   ])
@@ -108,4 +108,5 @@ test("detect child animation and JS movement", async () => {
   assert.equal(result.motion[0].target, 1);
   assert.ok(result.changes.some((c) => c.index === 1 && c.property === "x"));
 });
+
 

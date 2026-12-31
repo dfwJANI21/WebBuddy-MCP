@@ -1,3 +1,4 @@
+import {timelineTracks} from "./timeline.js";
 import {designDNA} from "./design.js";
 import {comparePixels} from "./visual.js";
 import {differences} from "./measure.js";
@@ -56,14 +57,15 @@ export function motion(browser,options){
       if(i&&action==="scroll")await page.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),origin+scrollBy*progress);
       await page.waitForTimeout(Math.max(0,durationMs*progress-(Date.now()-start)));
       const point=await node.evaluate(el=>{
+        const ids=globalThis.__webBuddyAnimationIds??=new Map();
         const r=el.getBoundingClientRect(),s=getComputedStyle(el);
         return {scrollY,x:r.x,y:r.y,opacity:s.opacity,transform:s.transform,
           media:[el,...el.querySelectorAll("canvas,video")].filter(n=>n.matches("canvas,video")).slice(0,12).map(n=>({kind:n.localName,time:n.currentTime})),
-          animations:el.getAnimations({subtree:true}).slice(0,24).map(a=>({name:a.animationName||a.transitionProperty||"WAAPI",progress:a.effect?.getComputedTiming().progress,easing:a.effect?.getTiming().easing}))};
+          animations:el.getAnimations({subtree:true}).slice(0,24).map(a=>({id:ids.get(a)??ids.set(a,ids.size+1).get(a),name:a.animationName||a.transitionProperty||"WAAPI",progress:a.effect?.getComputedTiming().progress,easing:a.effect?.getTiming().easing}))};
       });
       timeline.push({ms:Date.now()-start,...point});
       images.push(await page.screenshot({type:"jpeg",quality:65}));
     }
-    return {content:[{type:"text",text:JSON.stringify({timeline,scope:"Full viewport frames in chronological order"})},...images.map(buf=>({...image(buf),mimeType:"image/jpeg"}))]};
+    return {content:[{type:"text",text:JSON.stringify({timeline,tracks:timelineTracks(timeline),scope:"Full viewport frames in chronological order"})},...images.map(buf=>({...image(buf),mimeType:"image/jpeg"}))]};
   });
 }
