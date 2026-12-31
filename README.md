@@ -1,6 +1,6 @@
 # WebBuddy MCP
 
-Ask Codex or Claude Code what changed between two designs, how a heading moves, or which styles repeat across a page. WebBuddy measures the page in Chrome and returns evidence your assistant can use.
+Ask Codex, Cursor or Claude Code what changed between two designs, how a heading moves, or which styles repeat across a page. WebBuddy measures the page in Chrome and returns evidence your assistant can use.
 
 | Before · Serif | After · Sans |
 | --- | --- |
@@ -20,7 +20,7 @@ Switching the demo from Serif to Sans changed **34.506% of pixels** in these 120
 
 ## One-command install on Windows
 
-Install [Node.js 22+](https://nodejs.org/en/download), Google Chrome and your preferred CLI. Run **one** command in PowerShell. The installer runs code from this repository's main branch.
+Install [Node.js 22+](https://nodejs.org/en/download), Google Chrome and Cursor or your preferred coding CLI. Run **one** command in PowerShell. The installer runs code from this repository's main branch.
 
 **Codex**
 
@@ -36,7 +36,49 @@ npm.cmd exec --yes --package=https://codeload.github.com/dfwJANI21/WebBuddy-MCP/
 
 Restart your client and open a new chat. Try the [connection test](#3-test-url-inspection). The installer registers the server and installs the WebBuddy skill under the selected client's configuration directory. It leaves existing registrations and skills alone.
 
-For diagnostics run `node .\install.js doctor codex` or `node .\install.js doctor claude` inside the printed installation folder. Run the [optional picker setup](#optional-browser-picker) from there if you want to select elements in your own browser. Enabling the extension requires your approval in Chrome or Edge.
+**Cursor**
+
+```powershell
+npm.cmd exec --yes --package=https://codeload.github.com/dfwJANI21/WebBuddy-MCP/tar.gz/refs/heads/main -- webbuddy install cursor
+```
+
+Restart Cursor and enable WebBuddy in its MCP settings. This updates the global `~/.cursor/mcp.json` and adds `~/.cursor/skills/webbuddy`. No Cursor terminal command is required.
+
+### Claude Code plugin
+
+Choose the plugin or the Claude CLI registration above. Installing both gives Claude two copies of the same tools.
+
+Run the following commands separately in Claude Code.
+
+```text
+/plugin marketplace add dfwJANI21/WebBuddy-MCP
+/plugin install webbuddy@webbuddy-tools
+```
+
+Restart Claude Code and open `/mcp`. The plugin provides all five tools and the WebBuddy skill. The first launch uses npm to install dependencies from the included lockfile in the plugin cache. Manage updates and removal through `/plugin`. For the Windows browser picker, use a managed CLI installation instead.
+
+### CLI maintenance
+
+For the GitHub installer, replace the last two words of the command for your client with the action and client below. For example, change `install cursor` to `doctor cursor`.
+
+| Action | What it does |
+| --- | --- |
+| `install` | Registers the server and installs its skill if neither already exists. |
+| `doctor` | Checks Node, registration and managed files. Verify real browsing with the test below. |
+| `update` | Replaces a managed installation with the version you invoke and backs up the previous one. |
+| `uninstall` | Disconnects a managed server and moves its files and skill into a local backup. |
+
+For a shorter local command, install the CLI from GitHub once and run it from PowerShell.
+
+```powershell
+npm.cmd install --global https://codeload.github.com/dfwJANI21/WebBuddy-MCP/tar.gz/refs/heads/main
+webbuddy.cmd --version
+webbuddy.cmd doctor cursor
+```
+
+Use `webbuddy.cmd install cursor`, `webbuddy.cmd update cursor` or `webbuddy.cmd uninstall cursor`. Substitute `claude` or `codex` as needed. Refresh the global CLI first to update to a newer release. The global CLI is separate from the server registration.
+
+Previous manual registrations and installations without a management marker are left alone. Keep backup folders private. They can contain a previously selected screenshot. The optional extension and Windows native host are separate. See [removal instructions](#update-or-remove).
 
 ## Manual setup
 
@@ -150,7 +192,7 @@ To disconnect, use the command for your client.
 - Codex — `codex mcp remove webbuddy`
 - Claude Code — `claude mcp remove --scope user webbuddy`
 
-For a one-command install, disconnect before reinstalling. Move the managed `webbuddy-mcp` and `skills/webbuddy` folders outside the client configuration directory first. Keep any saved selection private. Rerun the installer to get the latest version.
+For managed installs, follow [CLI maintenance](#cli-maintenance). Older installations may require manual disconnection and moving the original managed folders before reinstalling.
 
 If you moved the folder, disconnect and repeat step 2. For the picker, rerun setup and load the extension from its new location.
 
