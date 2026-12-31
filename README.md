@@ -49,6 +49,30 @@ A successful call returns measurements and two screenshots. Your assistant may s
 
 Try comparing the same heading at 390 and 1440 pixels. The optional `width` accepts 320–2400 pixels and `waitMs` accepts 0–10000 milliseconds.
 
+## Compare layouts and inspect motion
+
+Run `node demo.js` from the project folder and keep the terminal open. Try these prompts in a new chat after restarting the MCP client.
+
+> Use WebBuddy inspect_page on http://127.0.0.1:47831/ with selector main p, width 1440 and compareWidth 390. Show the changes in font size, line height and spacing.
+
+> Inspect the same demo with selector #replay and action hover. What background change did you measure?
+
+> Inspect the demo heading h1 with reducedMotion set to true. Repeat with it set to false. Which animations remain?
+
+On a longer page, try `action: "scroll"` with a visible hero or sticky header. WebBuddy moves the window in steps. Check the measured scroll positions to see how far it actually moved.
+
+| inspect_page input | Behavior |
+| --- | --- |
+| action | observe (default), hover or scroll |
+| scrollBy | Signed vertical distance in pixels, −4000 to 4000, default 600 |
+| durationMs | Sample window from 200 to 8000 ms, default 822 |
+| compareWidth | Run a second fresh page at 320–2400 pixels and report changed baseline styles |
+| reducedMotion | Set true to request reduced motion before the page loads |
+
+The first crop precedes the action. A second crop follows if the target is still visible. Comparison crops follow the first pair. The viewport height stays at 900 pixels. Changes can include unrelated animations.
+
+For pages exposing GSAP globally, compare `gsapStart` and `gsap` for tween timing, targets and ScrollTrigger progress. Private bundles and completed timelines may be invisible. The extension runs in an isolated context, so use automated inspection for GSAP metadata.
+
 ## Optional browser picker
 
 Use this for a local development site or an element in your current browser tab.
@@ -58,7 +82,7 @@ Use this for a local development site or an element in your current browser tab.
 3. Enable **Developer mode**, click **Load unpacked** and select the **extension** subfolder printed by setup. Pin WebBuddy to your toolbar.
 4. Open a webpage. To try the included demo, run `node .\demo.js` and open [the local demo](http://127.0.0.1:47831/). Keep that terminal open during the demo. Press Ctrl+C when finished.
 5. Click the WebBuddy icon or press **Alt+Shift+B**. Hover over an element and click to save its styles and motion. **Shift-click** also saves a visible screenshot crop. Press **Esc** to dismiss the picker.
-6. When you see **Saved**, ask your assistant the following question.
+6. The live outline follows the selection. Expand **CSS & motion** for live styles and the saved motion sample. When you see **Saved**, ask your assistant the following question.
 
 > Use WebBuddy's get_selection tool. Explain the typography and motion of my last pick, then show the CSS. Which details were measured and which were inferred?
 
@@ -73,7 +97,7 @@ Each pick replaces `selection.json` in the project folder. Screenshots can inclu
 | Only get_selection appears | Update WebBuddy below, restart the assistant and open a new chat. |
 | Chrome executable missing | Install Google Chrome for URL inspection. Edge supports the manual picker. |
 | Selector times out | Omit the selector to inspect the whole page first. Pick a visible element in the main document. |
-| URL rejected | Use HTTPS without embedded credentials. For HTTP localhost pages, use the picker. |
+| URL rejected | Use HTTPS without embedded credentials. The exact demo URL above also works. For other HTTP localhost pages, use the picker. |
 | No selection or connection failed | Run `node .\setup.js` again, reload the extension, refresh the page and pick again. |
 | Toolbar shows N/A | Try a regular webpage. Browser settings and other restricted pages block the picker. |
 
@@ -100,4 +124,4 @@ To uninstall the picker, remove the extension and delete `selection.json` to cle
 
 ## Inspection limits
 
-WebBuddy samples up to 150 elements over roughly 0.8 seconds, reports detailed styles for the first 17 and records up to 24 animations with six keyframes each. Computed values may differ from authored CSS. Canvas effects, delayed motion and interactions can be missed. Page hover and click handlers may still run. Closed shadow roots and embedded frame contents are outside the inspection scope.
+WebBuddy samples up to 150 elements over roughly 0.8 seconds by default, reports detailed styles for the first 17 and records up to 24 animations with six keyframes each. The raw log stops at 100 changes. The movingLayers summary covers the full window. Computed values may differ from authored CSS. Canvas effects, delayed motion and interactions can be missed. Page hover and click handlers may still run. Closed shadow roots and embedded frame contents are outside the inspection scope.
