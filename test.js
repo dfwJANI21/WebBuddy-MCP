@@ -24,6 +24,17 @@ test("native message to MCP", async (t) => {
     }),
   );
   try {
+    const { tools } = await c.listTools();
+    const schema = tools.find((t) => t.name === "inspect_page").inputSchema
+      .properties;
+    assert.deepEqual(schema.action.enum, ["observe", "hover", "scroll"]);
+    assert.equal(schema.durationMs.maximum, 8000);
+    const invalid = await c.callTool({
+      name: "inspect_page",
+      arguments: { url: "http://127.0.0.1:47831/other" },
+    });
+    assert.equal(invalid.isError, true);
+    assert.match(invalid.content[0].text, /HTTPS/);
     const get = async () =>
       (await c.callTool({ name: "get_selection", arguments: {} })).content[0]
         .text;
