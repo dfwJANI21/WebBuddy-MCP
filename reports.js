@@ -44,3 +44,26 @@ export async function compare(browser,options){
   const {overlay,...pixels}=comparePixels(a.png,b.png,options.tolerance);
   return report({pixels,styles:differences(a.styles,b.styles),order:["reference","candidate","changed pixels in pink"]},a.png,b.png,overlay);
 }
+
+export function motion(browser,options){
+  return visit(browser,options,async(page,node)=>{
+    const {frames,durationMs,action,scrollBy}=options;
+    const origin=await page.evaluate(()=>window.scrollY);
+    const start=Date.now(),timeline=[],images=[];
+    for(let i=0;i<frames;i++){
+      const progress=i/(frames-1);
+      if(i===1&&action==="hover")await node.hover({timeout:3500});
+      if(i&&action==="scroll")await page.evaluate(y=>window.scrollTo({top:y,behavior:"instant"}),origin+scrollBy*progress);
+      await page.waitForTimeout(Math.max(0,durationMs*progress-(Date.now()-start)));
+      const point=await node.evaluate(el=>{
+        const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+        return {scrollY,x:r.x,y:r.y,opacity:s.opacity,transform:s.transform,
+          media:[el,...el.querySelectorAll("canvas,video")].filter(n=>n.matches("canvas,video")).slice(0,12).map(n=>({kind:n.localName,time:n.currentTime})),
+          animations:el.getAnimations({subtree:true}).slice(0,24).map(a=>({name:a.animationName||a.transitionProperty||"WAAPI",progress:a.effect?.getComputedTiming().progress,easing:a.effect?.getTiming().easing}))};
+      });
+      timeline.push({ms:Date.now()-start,...point});
+      images.push(await page.screenshot({type:"jpeg",quality:65}));
+    }
+    return {content:[{type:"text",text:JSON.stringify({timeline,scope:"Full viewport frames in chronological order"})},...images.map(buf=>({...image(buf),mimeType:"image/jpeg"}))]};
+  });
+}
