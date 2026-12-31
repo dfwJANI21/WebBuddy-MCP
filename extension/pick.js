@@ -11,8 +11,10 @@
     label = root.querySelector("aside");
   const control = new AbortController();
   on("pagehide", stop);
+  const live = new AbortController();
   let timer;
   function stop() {
+    live.abort();
     clearInterval(timer);
     control.abort();
     host.remove();
@@ -109,11 +111,9 @@
     log.style.cssText=pre.style.cssText;
     log.textContent=data.motion.map(m=>m.name+" · "+m.timing?.duration+"ms").concat(data.changes.slice(0,12).map(c=>c.ms+"ms · "+data.layers[c.index]+" · "+c.property+" → "+c.to)).join("\n") || "No changes sampled";
     details.append(heading,pre,log);
-    window.addEventListener("keydown", function close(e) {
-      if (e.key === "Escape" || !host.isConnected) {
-        window.removeEventListener("keydown", close);
-        if (host.isConnected) stop();
-      }
-    });
+    window.addEventListener("keydown", e => {
+      if(e.key==="Escape")stop();
+    },{signal:live.signal});
+    window.addEventListener("pagehide", stop,{signal:live.signal});
   });
 })();
