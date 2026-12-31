@@ -1,0 +1,4 @@
+interface:
+  display_name: "WebBuddy"
+  short_description: "Inspect web design, motion and visual differences"
+  default_prompt: "Use $webbuddy to measure the design of this page."
