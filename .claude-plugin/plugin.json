@@ -1,0 +1,18 @@
+{
+  "name": "webbuddy",
+  "version": "1.1.0",
+  "description": "Measure typography, trace motion and compare website components using WebBuddy MCP.",
+  "author": {
+    "name": "dfwJANI21"
+  },
+  "repository": "https://github.com/dfwJANI21/WebBuddy-MCP",
+  "license": "ISC",
+  "mcpServers": {
+    "webbuddy": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/plugin.mjs"
+      ]
+    }
+  }
+}

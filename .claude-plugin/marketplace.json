@@ -1,0 +1,16 @@
+{
+  "name": "webbuddy-tools",
+  "owner": {
+    "name": "dfwJANI21"
+  },
+  "plugins": [
+    {
+      "name": "webbuddy",
+      "source": "./",
+      "description": "Inspect web pages and compare rendered designs with WebBuddy."
+    }
+  ],
+  "metadata": {
+    "description": "Website inspection and visual comparisons for Claude Code."
+  }
+}
