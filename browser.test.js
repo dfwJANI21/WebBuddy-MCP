@@ -27,3 +27,11 @@ test("hover captures an initial crop, transition and end color", async t => {
   assert.equal(data.styleChanges.color.after,"rgb(255, 0, 0)");
   assert.ok(data.motion.some(m=>m.name==="color"));
 });
+
+test("scroll keeps document coordinates stable and omits offscreen crops", async t => {
+  const page=await fixture(t,"<section>Top</section><div style='height:3000px'></div>");
+  const {data,images}=await measure(page,{...options,action:"scroll",scrollBy:500});
+  assert.equal(data.samples.at(-1).scrollY,500);
+  assert.equal(images.length,1);
+  assert.equal(data.changes.length,0);
+});
