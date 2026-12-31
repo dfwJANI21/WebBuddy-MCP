@@ -145,6 +145,10 @@ globalThis.inspectBuddy = async function (
     }
     return { status: "exposed", version: g.version, tweens, triggers };
   }
+  function gsapSnapshot(){
+    try{return readGsap()}catch{return {status:"unavailable"}}
+  }
+  data.gsapStart = gsapSnapshot();
   data.changes = [];
   data.samples = [];
   const steps = Math.max(2, Math.min(60, Math.ceil(durationMs / 137)));
@@ -204,11 +208,7 @@ globalThis.inspectBuddy = async function (
     });
   }
 
-  try {
-    data.gsap = readGsap();
-  } catch {
-    data.gsap = { status: "unavailable" };
-  }
+  data.gsap = gsapSnapshot();
   data.changeLimitReached = data.changes.length === 100;
   return data;
 };

@@ -46,7 +46,7 @@ test("read active GSAP tweens and ScrollTrigger progress",async t=>{
     gsap.to("section",{x:100,scrollTrigger:{trigger:"section",start:0,end:600,scrub:true}});
   });
   const {data}=await measure(page,{...options,action:"scroll",scrollBy:300});
-  assert.equal(data.gsap.status,"exposed");
+  assert.equal(data.gsap.status,"exposed"); assert.ok(data.gsapStart.triggers[0].progress<.01);
   assert.ok(data.gsap.tweens.some(t=>t.durationSec===4 && t.targets.includes(1)));
   assert.ok(Math.abs(data.gsap.triggers[0].progress-.5)<.01);
 });
@@ -88,3 +88,4 @@ test("reduced motion preference reaches the page before it renders",async()=>{
   assert.equal(data.reducedMotion,true);
   assert.equal(data.styles.opacity,"0.5");
 });
+
