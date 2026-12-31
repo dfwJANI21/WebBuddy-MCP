@@ -58,3 +58,25 @@ test("responsive comparisons include shorthand spacing and both crops per width"
   assert.equal(result.content.length,5);
   assert.deepEqual(diff.baselineChanges.padding,{before:"20px",after:"8px"});
 });
+
+test("picker follows layout changes and closes on Escape without a native host",async t=>{
+  const page=await fixture(t,"<section style='height:120px;width:200px'>Demo</section>");
+  await page.evaluate(()=>{
+    const attach=Element.prototype.attachShadow;
+    Element.prototype.attachShadow=function(opts){
+      window.panel=attach.call(this,opts);
+      return window.panel;
+    };
+    window.chrome.runtime={sendMessage:async()=>({ok:true})};
+  });
+  for(const script of ["inspect","pick"])await page.addScriptTag({path:"extension/"+script+".js"});
+  await page.locator("section").click();
+  await page.waitForFunction(()=>window.panel.querySelector("summary"),null,{timeout:4000});
+  await page.evaluate(()=>{
+    window.panel.querySelector("details").open=true;
+    document.querySelector("section").style.width="310px";
+  });
+  await page.waitForFunction(()=>window.panel.querySelector("pre").textContent.includes("width: 310px")&&window.panel.querySelector("strong").textContent.includes("310 ×"),null,{timeout:2000});
+  await page.keyboard.press("Escape");
+  assert.equal(await page.evaluate(()=>window.panel.host.isConnected),false);
+});
