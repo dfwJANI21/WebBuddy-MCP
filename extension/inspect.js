@@ -1,8 +1,7 @@
 globalThis.inspectBuddy = async function (
   el,
-  { durationMs = 822, scrollBy = 0 } = {},
+  { durationMs = 822, scrollBy = 0, stylesOnly = false } = {},
 ) {
-  const nodes = [el, ...Array.from(el.querySelectorAll("*")).slice(0, 149)];
   const fields =
     "display position width height margin padding gap flex-direction align-items justify-content grid-template-columns overflow font-family font-size font-weight font-style line-height letter-spacing text-align text-transform color background-color border border-radius box-shadow transform transform-origin opacity filter clip-path mix-blend-mode transition animation object-fit z-index".split(
       " ",
@@ -29,6 +28,12 @@ globalThis.inspectBuddy = async function (
       styles,
     };
   };
+  if(stylesOnly)return describe(el).styles;
+  const nodes=[el];
+  for(const child of el.querySelectorAll("*")){
+    if(nodes.length===150)break;
+    nodes.push(child);
+  }
   const data = {
     ...describe(el),
     viewport: [innerWidth, innerHeight],
