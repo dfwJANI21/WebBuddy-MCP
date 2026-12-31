@@ -18,6 +18,30 @@ Switching the demo from Serif to Sans changed **34.506% of pixels** in these 120
 | Compare two implementations | `compare_pages` | Compare the hero on these two URLs and highlight the changes. |
 | Explain a browser selection | `get_selection` | What technique did the designer use for the element I picked? |
 
+## One-command install on Windows
+
+Install [Node.js 22+](https://nodejs.org/en/download), Google Chrome and your preferred CLI. Run **one** command in PowerShell. The installer runs code from this repository's main branch.
+
+**Codex**
+
+```powershell
+npm.cmd exec --yes --package=https://codeload.github.com/dfwJANI21/WebBuddy-MCP/tar.gz/refs/heads/main -- webbuddy install codex
+```
+
+**Claude Code**
+
+```powershell
+npm.cmd exec --yes --package=https://codeload.github.com/dfwJANI21/WebBuddy-MCP/tar.gz/refs/heads/main -- webbuddy install claude
+```
+
+Restart your client and open a new chat. Try the [connection test](#3-test-url-inspection). The installer registers the server and installs the WebBuddy skill under the selected client's configuration directory. It leaves existing registrations and skills alone.
+
+For diagnostics run `node .\install.js doctor codex` or `node .\install.js doctor claude` inside the printed installation folder. Run the [optional picker setup](#optional-browser-picker) from there if you want to select elements in your own browser. Enabling the extension requires your approval in Chrome or Edge.
+
+## Manual setup
+
+Use these steps instead if you want to develop WebBuddy or manage the checkout yourself.
+
 ## 1. Install on Windows
 
 Install [Node.js 22+](https://nodejs.org/en/download), [Git for Windows](https://git-scm.com/download/win) and either the Codex CLI or Claude Code. Open **PowerShell** in the folder where you want to keep WebBuddy.
@@ -48,7 +72,7 @@ claude mcp add --transport stdio --scope user webbuddy -- node (Resolve-Path .\s
 claude mcp get webbuddy
 ```
 
-Check that the output points to your copy of `server.js`. **Restart your assistant and open a new chat** to load both tools. You can close PowerShell.
+Check that the output points to your copy of `server.js`. **Restart your assistant and open a new chat** to load all five tools. You can close PowerShell.
 
 ## 3. Test URL inspection
 
@@ -114,7 +138,7 @@ Each pick replaces `selection.json` in the project folder. Screenshots can inclu
 
 ## Update or remove
 
-To update, run these commands from the cloned folder, reload the extension if installed and restart your assistant.
+For a manual install, run these commands from the cloned folder, reload the extension if installed and restart your assistant.
 
 ```powershell
 git pull --ff-only
@@ -125,6 +149,8 @@ To disconnect, use the command for your client.
 
 - Codex — `codex mcp remove webbuddy`
 - Claude Code — `claude mcp remove --scope user webbuddy`
+
+For a one-command install, disconnect before reinstalling. Move the managed `webbuddy-mcp` and `skills/webbuddy` folders outside the client configuration directory first. Keep any saved selection private. Rerun the installer to get the latest version.
 
 If you moved the folder, disconnect and repeat step 2. For the picker, rerun setup and load the extension from its new location.
 
