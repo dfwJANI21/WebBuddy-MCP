@@ -80,3 +80,11 @@ test("picker follows layout changes and closes on Escape without a native host",
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(()=>window.panel.host.isConnected),false);
 });
+
+test("reduced motion preference reaches the page before it renders",async()=>{
+  const markup="<style>@media(prefers-reduced-motion:reduce){section{opacity:.5}}</style><section>Demo</section>";
+  const result=await inspect(browser,{...options,width:640,reducedMotion:true,url:"data:text/html,"+encodeURIComponent(markup)});
+  const data=JSON.parse(result.content[0].text);
+  assert.equal(data.reducedMotion,true);
+  assert.equal(data.styles.opacity,"0.5");
+});
