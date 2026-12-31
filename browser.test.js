@@ -35,3 +35,18 @@ test("scroll keeps document coordinates stable and omits offscreen crops", async
   assert.equal(images.length,1);
   assert.equal(data.changes.length,0);
 });
+
+test("read active GSAP tweens and ScrollTrigger progress",async t=>{
+  const page=await fixture(t,"<section style='height:1500px'><b>Motion</b></section>");
+  for(const file of ["gsap","ScrollTrigger"])
+    await page.addScriptTag({path:"node_modules/gsap/dist/"+file+".js"});
+  await page.evaluate(()=>{
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("b",{opacity:0,duration:4,repeat:-1,ease:"power1.in"});
+    gsap.to("section",{x:100,scrollTrigger:{trigger:"section",start:0,end:600,scrub:true}});
+  });
+  const {data}=await measure(page,{...options,action:"scroll",scrollBy:300});
+  assert.equal(data.gsap.status,"exposed");
+  assert.ok(data.gsap.tweens.some(t=>t.durationSec===4 && t.targets.includes(1)));
+  assert.ok(Math.abs(data.gsap.triggers[0].progress-.5)<.01);
+});

@@ -35,7 +35,12 @@ export async function measure(
 ) {
   const node = page.locator("css=" + selector).first();
   await node.waitFor({ state: "visible" });
-  if (selector !== "body") await node.scrollIntoViewIfNeeded();
+  // Preserve the current scroll position for tall sections already on screen.
+  const visible = await node.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+  });
+  if (!visible) await node.scrollIntoViewIfNeeded();
   await page.waitForTimeout(waitMs);
   const first = await capture(page, node);
   if (!first)
