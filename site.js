@@ -16,13 +16,15 @@ function render(){
  color:["Color palette",["Title","#FFFFFF"],["Outline","#AE91FF"],["Label","#6339F7"],["Cursor","#6538FF"]],
  grid:["Layout",["Display",s.display],["Width",px(target.offsetWidth)],["Height",px(target.offsetHeight)],["Left inset",px($(".specimen").offsetLeft)]]};
  const [title,...rows]=groups[mode];
+ $(".gridlines").textContent=px(target.offsetWidth);
  if(mode==="color"){
  const colors=[s.color,getComputedStyle($(".bounds")).borderTopColor,getComputedStyle($(".bounds b")).backgroundColor,getComputedStyle($(".cursor path")).fill];
  colors.forEach((c,i)=>{const m=c.match(/\d+/g);if(m)rows[i][1]="#"+m.slice(0,3).map(v=>Number(v).toString(16).padStart(2,"0")).join("").toUpperCase()});
  }
  $(".panel").innerHTML="<strong>"+icon(mode)+title+"</strong>"+rows.map(([k,v])=>"<div>"+k+"<b>"+(mode==="color"?'<i class="swatch" style="background:'+v+'"></i>':"")+v+"</b></div>").join("");
 }
-choices("#modes",({mode})=>{$(".stage").dataset.view=mode;render()});
+const questions={type:"What font is<br>“Dolomites” set in?",color:"What color is<br>that outline?",grid:"How wide is<br>that heading?"};
+choices("#modes",({mode})=>{$("h1").innerHTML=questions[mode];$(".stage").dataset.view=mode;render()});
 new ResizeObserver(render).observe($(".mountain"));
 document.fonts.ready.then(render);
 const film=$("#how video"),modal=$("dialog"),walk=$("dialog video");
@@ -34,7 +36,7 @@ let initialized=false;
 choices("#clips",({clip})=>{
  film.pause();film.poster="media/"+clip+".jpg";film.src="media/"+clip+".mp4";
  film.setAttribute("aria-label",clip==="pick"?"Inspecting a heading in the WebBuddy picker":"Changing type and playing the title animation");
- $("#explain").textContent=clip==="pick"?"The recorded picker runs on our demo with a simulated save. In your browser, Shift-click includes a screenshot.":"Switch from serif text to individual SVG letters, then replay the rise animation. The title changes position and opacity.";
+ $("#explain").textContent=clip==="pick"?"Shift-click to include a screenshot. This recording simulates the save step.":"Switch from serif text to individual SVG letters, then replay the rise animation. The title changes position and opacity.";
  if(initialized)film.play().catch(()=>{}); initialized=true;
 });
 const tools=[
@@ -44,7 +46,7 @@ const tools=[
  ["Compare pages","compare_pages","Compare the #motion and #replay buttons. How many pixels differ?","WebBuddy aligns the two visible crops, marks changed pixels in pink and reports which CSS values differ."],
  ["Read a selection","get_selection","Explain the typography and animation of my last WebBuddy pick.","The browser extension saves the latest selection locally. Your agent can read the measured styles and optional screenshot even on a local development site."]
 ];
-$("#choices").innerHTML=tools.map(([title],i)=>'<button data-id="0'+(i+1)+'">'+title+icon("arrow")+'</button>').join("");
+$("#choices").innerHTML=tools.map(([title],i)=>'<button>'+title+icon("arrow")+'</button>').join("");
 const examples=[
  ["Tagline · 1440px → 390px","Font size   32px → 24px"],
  ["Main section · 1440px","12 SVGs · Inter 300 · 40px line height"],
@@ -79,4 +81,3 @@ function menu(open){$("nav").classList.toggle("open",open);$("#menu").setAttribu
 $("#menu").onclick=()=>menu(!$("nav").classList.contains("open"));
 $("nav").onclick=()=>menu(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
-if(location.protocol!=="file:")import("./moment.js").then(({default:mount})=>mount($(".rail"),{speed:28},{fontsReady:()=>document.fonts.ready,reduced:()=>matchMedia("(prefers-reduced-motion: reduce)").matches,clamp:(v,a,b)=>Math.max(a,Math.min(v,b))}));

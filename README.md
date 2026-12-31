@@ -10,4 +10,4 @@ The picker video uses the extension inspection scripts in Chrome and simulates t
 
 ## Credits
 
-The lake photograph comes from Unsplash and is linked in the footer. DM Sans, Instrument Serif and IBM Plex Mono include licenses under media/. The entrance and moving row use design-taste-frontend motion components.
+The lake photograph comes from Unsplash and is linked in the footer. DM Sans, Instrument Serif and IBM Plex Mono include licenses under media/. The entrance uses design-taste-frontend motion components.
