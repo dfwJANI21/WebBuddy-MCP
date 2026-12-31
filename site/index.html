@@ -4,8 +4,8 @@
 <title>WebBuddy · Website inspection for AI agents</title>
 <meta name="description" content="Give Codex and Claude Code screenshots, CSS measurements, motion traces and visual comparisons through WebBuddy MCP.">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
-<link rel="icon" href="mark.svg"><link rel="preload" as="font" href="media/italic.woff2" crossorigin>
-<link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="moment.css"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 </head><body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -25,8 +25,8 @@
 <main>
 <section class="hero" data-enter>
 <div class="wrap intro">
-<h1>Give your agent <em>eyes for the web.</em></h1>
-<p class="lead">WebBuddy gives Codex and Claude Code five MCP tools to inspect websites, measure styles, and trace motion.</p>
+<h1>What font is<br>“Dolomites” set in?</h1>
+<p class="lead">Ask Codex or Claude Code about a website. WebBuddy opens it in Chrome and sends your agent the CSS, screenshots and motion data.</p>
 <div class="actions"><a class="btn" href="#install">Install WebBuddy <svg><use href="#arrow"/></svg></a><button class="watch"><svg><use href="#play"/></svg>Watch demo</button></div>
 </div>
 <div class="stage" aria-label="Interactive travel page example" data-view="type">
@@ -36,31 +36,30 @@
 <div class="landscape">
 <div class="alogo"><svg viewBox="0 0 42 22"><path d="m1 20 12-18 12 18H1Zm16 0L29 2l12 18Z"/></svg>ALTA</div><span class="issue">TRAVEL JOURNAL　 /　 01</span>
 <div class="specimen"><div class="kicker">NORTHERN ITALY</div><span class="mountain">Dolomites<span class="bounds"><i></i><i></i><i></i><i></i><b>h1</b></span></span></div>
-<div class="gridlines"></div>
+<div class="gridlines" aria-hidden="true"></div>
 <svg class="cursor" viewBox="0 0 40 46"><path d="M4 3 35 28 20 29 12 42Z" fill="#6538ff" stroke="white" stroke-width="3"/></svg>
 <div class="panel" aria-live="polite"></div>
 </div></div></div>
 </section>
-<div data-moment="marquee-row" class="rail" data-moment-opts='{"speed":28}'><ul class="mo-mq__track"><li>Typography</li><li>CSS variables</li><li>Motion traces</li><li>Responsive layouts</li><li>Color palettes</li><li>Pixel differences</li><li>Scroll triggers</li></ul></div>
 <section id="how" class="wrap split block">
-<div><div class="eyebrow">How it works</div><h2>Inspect <em>any element.</em></h2>
-<p>Pick an element with the browser extension. WebBuddy reads its styles and watches for movement, including animations on child elements.</p>
+<div><h2>Pick an element in Chrome.</h2>
+<p>Press Alt+Shift+B and click the element. The extension shows its computed CSS and tracks movement inside it. Ask your agent to explain what changed.</p>
 <div class="switch" id="clips"><button aria-pressed="true" data-clip="pick">Element picker</button><button data-clip="type">Type & motion</button></div>
 <p id="explain">The recorded picker runs on our demo with a simulated save. In your browser, Shift-click includes a screenshot.</p>
 </div><video controls playsinline muted preload="metadata" poster="media/pick.jpg" src="media/pick.mp4" aria-label="WebBuddy selecting a heading and opening its computed CSS"></video>
 </section>
-<section id="tools" class="dark"><div class="wrap block"><div class="eyebrow">The toolkit</div><h2>Five ways to <em>inspect a page.</em></h2><p class="instructions">Run <code>node demo.js</code> in your WebBuddy folder to try these prompts on the included demo.</p><div class="split toolgrid"><div id="choices" role="group" aria-label="Choose an MCP tool"></div><div class="sample" aria-live="polite"></div></div></div></section>
+<section id="tools" class="tool-section"><div class="wrap block"><h2>Try the five MCP tools.</h2><p class="instructions">Run <code>node demo.js</code> in your WebBuddy folder. Choose a tool below and copy its prompt into your agent.</p><div class="split toolgrid"><div id="choices" role="group" aria-label="Choose an MCP tool"></div><div class="sample" aria-live="polite"></div></div></div></section>
 <section class="wrap block split" id="compare"><div class="reveal"><img src="media/serif.png" alt="Autumn Winter in serif lettering"><img id="after" src="media/sans.png" alt="Condensed lettering in the same demo"><span id="line">↔</span><input id="compareSlider" type="range" min="0" max="100" value="48" aria-label="Reveal the two screenshots"></div>
-<div><div class="eyebrow">Visual comparison</div><h2>What changed <em>between builds?</em></h2><p><label for="compareSlider">Drag to compare</label> two 1200 × 820 screenshots from our demo. Changing the lettering and adding the tagline affected <strong>34.506%</strong> of pixels.</p><button id="difference" class="outline">Highlight changed pixels</button></div></section>
-<section id="install"><div class="wrap block"><div class="eyebrow">Installation · Windows</div><h2>Connect <em>your agent.</em></h2><p>Start with Node.js 22 or newer, Chrome, and your agent’s CLI. Choose your client and run the command in PowerShell.</p>
+<div><h2>Compare two screenshots.</h2><p><label for="compareSlider">Drag to compare</label> two 1200 × 820 screenshots from our demo. Changing the lettering and adding the tagline affected <strong>34.506%</strong> of pixels.</p><button id="difference" class="outline">Highlight changed pixels</button></div></section>
+<section id="install"><div class="wrap block"><div><h2>Install on Windows</h2><p>Start with Node.js 22 or newer, Chrome, and your agent’s CLI. Choose your client and run the command in PowerShell.</p></div><div>
 <div class="terminal"><div class="switch" id="clients"><button data-client="codex" aria-pressed="true">Codex</button><button data-client="claude">Claude Code</button></div><div class="command"><code id="cmd"></code><button data-copy="cmd" aria-label="Copy installation command"><svg><use href="#copy"/></svg></button></div></div>
 <p>Restart your client and open a new chat. Try asking it to inspect the heading of a public website. For local pages, <a href="https://github.com/dfwJANI21/WebBuddy-MCP#optional-browser-picker">set up the optional picker ↗</a>.</p>
-</div></section><section class="wrap faq block"><h2>How WebBuddy <em>works.</em></h2>
+</div></div></section><section class="wrap faq block"><h2>How WebBuddy works.</h2><div>
 <details open><summary>What connects my agent to Chrome?</summary><p>The Model Context Protocol (MCP) lets your agent call WebBuddy on your computer. For a URL, WebBuddy opens a fresh Chrome session, measures the page and sends the results to the agent. Your existing sign-ins stay in your own browser.</p></details>
 <details><summary>Do I need the extension?</summary><p>Public HTTPS pages work without it. To inspect a signed-in tab or your own local project, run <code>node setup.js</code> in the installation folder. Load the extension folder from Chrome or Edge in developer mode. Press Alt+Shift+B to pick an element.</p></details>
 <details><summary>What can my agent see?</summary><p>Your agent can receive styles, page details and screenshots. A motion trace includes the full viewport. The picker keeps the latest selection in <code>selection.json</code>. Avoid sensitive pages and delete that file to clear the local copy.</p></details>
 <details><summary>Can it identify every animation?</summary><p>WebBuddy reads browser animations and exposed GSAP timelines. Private scripts, canvas drawing and short effects may escape detection. A motion trace helps you see the changes between frames.</p></details>
-</section></main>
+</div></section></main>
 <footer class="wrap"><a class="logo" href="#top"><img src="mark.svg" width="36" height="34" alt="">WebBuddy</a><a href="https://github.com/dfwJANI21/WebBuddy-MCP/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/dfwJANI21/WebBuddy-MCP">GitHub ↗</a><a href="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">Photo · Unsplash</a></footer>
 <dialog><button aria-label="Close demo" id="close">×</button><video src="media/pick.mp4" controls playsinline muted preload="none" aria-label="Element picker walkthrough"></video><p>Picker walkthrough on the WebBuddy demo with a simulated save.</p></dialog>
 <div id="toast" role="status"></div>
