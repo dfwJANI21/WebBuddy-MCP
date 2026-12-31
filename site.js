@@ -68,7 +68,54 @@ $("#difference").onclick=e=>{
  img.alt=show?"Changed pixels highlighted in pink":"Autumn Winter in serif lettering";
  e.currentTarget.textContent=show?"Return to slider":"Highlight changed pixels";
 };
-choices("#clients",({client})=>$("#cmd").textContent="npm.cmd exec --yes --package=https://codeload.github.com/dfwJANI21/WebBuddy-MCP/tar.gz/refs/heads/main -- webbuddy install "+client);
+const repo="dfwJANI21/WebBuddy-MCP";
+const commandBase="npm.cmd exec --yes --package=https://codeload.github.com/"+repo+"/tar.gz/refs/heads/main -- webbuddy ";
+const names={codex:"Codex",cursor:"Cursor",claude:"Claude Code"};
+let client="codex",method="agent";
+function snippet(parent,id,value,label){
+ const block=document.createElement("div");
+ block.className="command";
+ block.innerHTML='<code></code><button>'+icon("copy")+'</button>';
+ const code=block.querySelector("code"), button=block.querySelector("button");
+ code.id=id;code.textContent=value;
+ button.dataset.copy=id;button.setAttribute("aria-label","Copy "+label);button.title="Copy "+label;
+ parent.append(block);
+}
+function instructions(){
+ const plugin=method==="plugin", cli=method==="cli", name=names[client];
+ const command=verb=>commandBase+verb+" "+client;
+ const commands=$("#commands"),manage=$("#maintenance"),check=$("#check-command");
+ for(const node of [commands,manage,check])node.replaceChildren();
+ const requirement=client==="cursor"?"This adds WebBuddy to your global Cursor MCP settings and keeps other servers.":"Install the "+name+" CLI first.";
+ $("#setup-note").textContent=plugin?"Run these two commands separately in Claude Code. Use the plugin instead of a second CLI registration.":(cli?"Run in PowerShell. ":"Paste this request into "+name+". ")+requirement;
+ if(plugin){
+  snippet(commands,"cmd","/plugin marketplace add "+repo,"marketplace command");
+  snippet(commands,"plug","/plugin install webbuddy@webbuddy-tools","plugin command");
+  manage.textContent="Manage updates and uninstall WebBuddy from the /plugin menu. The first launch installs locked dependencies in Claude’s plugin cache.";
+ }else{
+  snippet(commands,"cmd",cli?command("install"):"Set up WebBuddy MCP and its skill for "+name+" on Windows. Check Node.js 22+, Chrome and existing registrations first. If WebBuddy is already configured, leave it unchanged. Otherwise run this command in PowerShell and report the result.\n\n"+command("install"),cli?"installation command":"setup prompt");
+  manage.textContent="Run in PowerShell for CLI-managed installations. Update keeps a backup. Uninstall disconnects WebBuddy and retains the previous files locally.";
+  for(const verb of ["update","uninstall"])snippet(manage,verb,command(verb),"the "+verb+" command");
+ }
+ $("#restart").textContent=plugin?"Restart Claude Code and open the MCP menu in chat.":client==="cursor"?"Restart Cursor. In Settings → Tools & MCP, enable WebBuddy. Run this check in PowerShell.":"Restart "+name+" and run this check in PowerShell.";
+ snippet(check,"diagnose",plugin?"/mcp":command("doctor"),"verification command");
+ $("#check-result").textContent=plugin?"Look for WebBuddy and its five tools. The first launch needs network access for dependencies.":"Check that registered, skill and managedServer are true. This checks the configuration. The next step tests the browser.";
+ $("#picker-tip").hidden=plugin;
+}
+choices("#methods",({method:value})=>{method=value;instructions()});
+choices("#clients",({client:value})=>{
+ client=value;
+ const plugin=$('[data-method="plugin"]');
+ plugin.hidden=client!=="claude";
+ if(plugin.hidden&&method==="plugin")$('[data-method="cli"]').click();
+ else instructions();
+});
+snippet($("#first-prompt"),"first","Use WebBuddy inspect_page on https://impeccable.style/ with selector #downloads-title at 1280px. Show the computed font family, size, line height and screenshot.","first prompt");
+for(const btn of document.querySelectorAll("[data-next]"))btn.onclick=()=>{
+ const step=document.querySelectorAll(".setup > details")[Number(btn.dataset.next)];
+ step.open=true;step.querySelector("summary").focus({preventScroll:true});step.scrollIntoView({block:"start"});
+};
+
 let tid;
 document.addEventListener("click",async e=>{
  const btn=e.target.closest("[data-copy]");if(!btn)return;

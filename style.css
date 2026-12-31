@@ -142,7 +142,7 @@ details{border-bottom:1px solid var(--line)}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;cursor:pointer;font-size:clamp(18px,2vw,23px);font-weight:530;letter-spacing:-.04em;padding:22px 0}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"+";color:var(--accent);font-size:24px}
-details[open] summary:after{content:"−"}
+details[open]>summary:after{content:"−"}
 details p{padding:0 20px 22px 0}
 button[hidden],input[hidden],span[hidden],img[hidden]{display:none}
 @media(min-width:761px) and (max-width:920px){.panel{top:16%;width:35%}.kicker{font-size:10px}.cursor{top:68%}}
@@ -233,4 +233,46 @@ button[hidden],input[hidden],span[hidden],img[hidden]{display:none}
   .faq details:first-child summary{padding-top:0}
   .faq details p{max-width:62ch}
   .faq h2,#install h2{font-size:clamp(40px,4vw,68px)}
+}
+
+/* The setup guide keeps the selected client as readers advance. */
+#install .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5.5vw,88px);text-align:left}
+#install h2{font-size:clamp(40px,4.1vw,72px)}
+#install .guide{display:inline-block;margin-top:22px;font-size:15px;text-underline-offset:4px}
+#install p{margin:16px 0 0;max-width:44ch}
+.setup{min-width:0}
+.setup summary{justify-content:flex-start;gap:14px;font-size:20px;letter-spacing:-.025em;padding:20px 0;min-height:52px}
+.setup summary:after{margin-left:auto;font-size:19px;color:currentColor}
+.setup summary span{display:grid;place-items:center;width:28px;height:28px;border:1px solid #aaa;border-radius:50%;font-size:14px;flex-shrink:0}
+.setup details[open]>summary span{background:var(--ink);color:white;border-color:var(--ink)}
+.setup>details{scroll-margin-top:36px}
+.step{padding:0 0 26px 42px}
+#install .step p,.manage{max-width:none;font-size:15px;line-height:1.55;padding:0;color:#464450}
+#install .step p:first-child{margin:0}
+#clients{border-bottom:1px solid #dedde4;gap:12px}
+#clients button{padding-inline:8px;min-height:42px}
+#methods{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+#methods button{font-size:14px;font-weight:520;padding:9px 12px;border-radius:5px;min-height:40px}
+#methods button:hover{background:#ebeae9}
+#methods button[aria-pressed=true]{background:#e4e2f8;color:#4624b8}
+#methods button[hidden]{display:none}
+.setup .command{padding:13px 12px 13px 17px;border-radius:8px;align-items:start;justify-content:space-between}
+.command code{white-space:pre-wrap;font-size:14px;line-height:1.55;min-width:0;align-self:center}
+.command button{border:0;min-width:38px;height:38px;border-radius:5px}
+.command button:hover{background:#ffffff20}
+.manage{border:0;margin-top:10px}
+.manage summary{font-size:14px;letter-spacing:0;padding-block:10px;gap:6px}
+.manage summary:after{margin-left:4px}
+[data-next]{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:580;color:var(--accent);min-height:42px}
+[data-next]:hover{color:var(--ink)}
+@media(max-width:999px){
+ #install .wrap{display:grid;grid-template-columns:1fr;gap:26px}
+ #install p{max-width:55ch}
+ .step{padding-left:0}
+}
+@media(max-width:520px){
+ .setup summary{font-size:17px}
+ .manage summary,#clients button,#methods button{font-size:13px}
+ #clients{gap:3px}
+ .command code{font-size:12px}
 }
