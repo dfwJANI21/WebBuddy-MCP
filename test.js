@@ -110,3 +110,10 @@ test("detect child animation and JS movement", async () => {
 });
 
 
+
+test("timeline tracks preserve missing frames and independent ranges",async()=>{
+ const {timelineTracks}=await import("./timeline.js");
+ const points=[0,.5,1].map((v,i)=>({x:100*v,animations:i?[{id:1,name:"slide",progress:v}]:[]}));
+ const tracks=timelineTracks(points);
+ assert.deepEqual(tracks.map(t=>t.plot),["▁▅█","·▁█"]);
+});
