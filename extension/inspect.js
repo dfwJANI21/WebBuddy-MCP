@@ -149,6 +149,8 @@ globalThis.inspectBuddy = async function (
     try{return readGsap()}catch{return {status:"unavailable"}}
   }
   data.gsapStart = gsapSnapshot();
+  const properties="transform opacity translate rotate scale filter clip-path background-position color background-color x documentY width height".split(" ");
+  const summary = new Map();
   data.changes = [];
   data.samples = [];
   const steps = Math.max(2, Math.min(60, Math.ceil(durationMs / 137)));
@@ -190,16 +192,18 @@ globalThis.inspectBuddy = async function (
         r.width,
         r.height,
       ];
-      if (i && data.changes.length < 100)
+      if (i)
         current.forEach((v, j) => {
-          if (v !== last[index][j] && data.changes.length < 100)
+          if(v===last[index][j])return;
+          const item=summary.get(index)??{index,firstMs:data.samples[i].ms,properties:new Set()};
+          item.lastMs=data.samples[i].ms;
+          item.properties.add(properties[j]);
+          summary.set(index,item);
+          if(data.changes.length<100)
             data.changes.push({
               index,
               ms: Math.round(performance.now() - start),
-              property:
-                "transform opacity translate rotate scale filter clip-path background-position color background-color x documentY width height".split(
-                  " ",
-                )[j],
+              property: properties[j],
               from: String(last[index][j]).slice(0, 120),
               to: String(v).slice(0, 120),
             });
@@ -208,6 +212,7 @@ globalThis.inspectBuddy = async function (
     });
   }
 
+  data.movingLayers=Array.from(summary.values(),item=>({...item,properties:[...item.properties]}));
   data.gsap = gsapSnapshot();
   data.changeLimitReached = data.changes.length === 100;
   return data;
