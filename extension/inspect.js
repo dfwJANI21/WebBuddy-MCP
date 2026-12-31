@@ -28,17 +28,18 @@ globalThis.inspectBuddy = async function (
       styles,
     };
   };
-  if(stylesOnly)return describe(el).styles;
-  const nodes=[el];
-  for(const child of el.querySelectorAll("*")){
-    if(nodes.length===150)break;
+  if (stylesOnly) return describe(el).styles;
+  const nodes = [el];
+  for (const child of el.querySelectorAll("*")) {
+    if (nodes.length === 150) break;
     nodes.push(child);
   }
   const data = {
     ...describe(el),
     viewport: [innerWidth, innerHeight],
     origin: location.origin,
-    reducedMotion: globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    reducedMotion: globalThis.matchMedia?.("(prefers-reduced-motion: reduce)")
+      .matches,
   };
   data.css =
     ".selection {\n" +
@@ -145,11 +146,18 @@ globalThis.inspectBuddy = async function (
     }
     return { status: "exposed", version: g.version, tweens, triggers };
   }
-  function gsapSnapshot(){
-    try{return readGsap()}catch{return {status:"unavailable"}}
+  function gsapSnapshot() {
+    try {
+      return readGsap();
+    } catch {
+      return { status: "unavailable" };
+    }
   }
   data.gsapStart = gsapSnapshot();
-  const properties="transform opacity translate rotate scale filter clip-path background-position color background-color x documentY width height".split(" ");
+  const properties =
+    "transform opacity translate rotate scale filter clip-path background-position color background-color x documentY width height".split(
+      " ",
+    );
   const summary = new Map();
   data.changes = [];
   data.samples = [];
@@ -194,12 +202,16 @@ globalThis.inspectBuddy = async function (
       ];
       if (i)
         current.forEach((v, j) => {
-          if(v===last[index][j])return;
-          const item=summary.get(index)??{index,firstMs:data.samples[i].ms,properties:new Set()};
-          item.lastMs=data.samples[i].ms;
+          if (v === last[index][j]) return;
+          const item = summary.get(index) ?? {
+            index,
+            firstMs: data.samples[i].ms,
+            properties: new Set(),
+          };
+          item.lastMs = data.samples[i].ms;
           item.properties.add(properties[j]);
-          summary.set(index,item);
-          if(data.changes.length<100)
+          summary.set(index, item);
+          if (data.changes.length < 100)
             data.changes.push({
               index,
               ms: Math.round(performance.now() - start),
@@ -212,7 +224,10 @@ globalThis.inspectBuddy = async function (
     });
   }
 
-  data.movingLayers=Array.from(summary.values(),item=>({...item,properties:[...item.properties]}));
+  data.movingLayers = Array.from(summary.values(), (item) => ({
+    ...item,
+    properties: [...item.properties],
+  }));
   data.gsap = gsapSnapshot();
   data.changeLimitReached = data.changes.length === 100;
   return data;

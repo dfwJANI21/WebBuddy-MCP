@@ -17,86 +17,144 @@ async function fixture(t, markup) {
 }
 const options = { selector: "section", waitMs: 0, durationMs: 400 };
 
-test("hover captures an initial crop, transition and end color", async t => {
-  const page = await fixture(t, `<style>
+test("hover captures an initial crop, transition and end color", async (t) => {
+  const page = await fixture(
+    t,
+    `<style>
     section {color: black;transition:color .25s}
     section:hover {color:red}
-  </style><section>Hover</section>`);
-  const {data,images} = await measure(page,{...options,action:"hover"});
-  assert.equal(images.length,2);
-  assert.equal(data.styleChanges.color.after,"rgb(255, 0, 0)");
-  assert.ok(data.motion.some(m=>m.name==="color"));
+  </style><section>Hover</section>`,
+  );
+  const { data, images } = await measure(page, { ...options, action: "hover" });
+  assert.equal(images.length, 2);
+  assert.equal(data.styleChanges.color.after, "rgb(255, 0, 0)");
+  assert.ok(data.motion.some((m) => m.name === "color"));
 });
 
-test("scroll keeps document coordinates stable and omits offscreen crops", async t => {
-  const page=await fixture(t,"<section>Top</section><div style='height:3000px'></div>");
-  const {data,images}=await measure(page,{...options,action:"scroll",scrollBy:500});
-  assert.equal(data.samples.at(-1).scrollY,500);
-  assert.equal(images.length,1);
-  assert.equal(data.changes.length,0);
-});
-
-test("read active GSAP tweens and ScrollTrigger progress",async t=>{
-  const page=await fixture(t,"<section style='height:1500px'><b>Motion</b></section>");
-  for(const file of ["gsap","ScrollTrigger"])
-    await page.addScriptTag({path:"node_modules/gsap/dist/"+file+".js"});
-  await page.evaluate(()=>{
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.to("b",{opacity:0,duration:4,repeat:-1,ease:"power1.in"});
-    gsap.to("section",{x:100,scrollTrigger:{trigger:"section",start:0,end:600,scrub:true}});
+test("scroll keeps document coordinates stable and omits offscreen crops", async (t) => {
+  const page = await fixture(
+    t,
+    "<section>Top</section><div style='height:3000px'></div>",
+  );
+  const { data, images } = await measure(page, {
+    ...options,
+    action: "scroll",
+    scrollBy: 500,
   });
-  const {data}=await measure(page,{...options,action:"scroll",scrollBy:300});
-  assert.equal(data.gsap.status,"exposed"); assert.ok(data.gsapStart.triggers[0].progress<.01);
-  assert.ok(data.gsap.tweens.some(t=>t.durationSec===4 && t.targets.includes(1)));
-  assert.ok(Math.abs(data.gsap.triggers[0].progress-.5)<.01);
+  assert.equal(data.samples.at(-1).scrollY, 500);
+  assert.equal(images.length, 1);
+  assert.equal(data.changes.length, 0);
 });
 
-test("responsive comparisons include shorthand spacing and both crops per width",async ()=>{
-  const html="<style>section{padding:20px}@media(max-width:500px){section{padding:8px}}</style><section>Width</section>";
-  const result=await inspect(browser,{...options,width:1280,compareWidth:390,url:"data:text/html,"+encodeURIComponent(html)});
-  const diff=JSON.parse(result.content[0].text).comparison;
-  assert.equal(result.content.length,5);
-  assert.deepEqual(diff.baselineChanges.padding,{before:"20px",after:"8px"});
+test("read active GSAP tweens and ScrollTrigger progress", async (t) => {
+  const page = await fixture(
+    t,
+    "<section style='height:1500px'><b>Motion</b></section>",
+  );
+  for (const file of ["gsap", "ScrollTrigger"])
+    await page.addScriptTag({ path: "node_modules/gsap/dist/" + file + ".js" });
+  await page.evaluate(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("b", { opacity: 0, duration: 4, repeat: -1, ease: "power1.in" });
+    gsap.to("section", {
+      x: 100,
+      scrollTrigger: { trigger: "section", start: 0, end: 600, scrub: true },
+    });
+  });
+  const { data } = await measure(page, {
+    ...options,
+    action: "scroll",
+    scrollBy: 300,
+  });
+  assert.equal(data.gsap.status, "exposed");
+  assert.ok(data.gsapStart.triggers[0].progress < 0.01);
+  assert.ok(
+    data.gsap.tweens.some((t) => t.durationSec === 4 && t.targets.includes(1)),
+  );
+  assert.ok(Math.abs(data.gsap.triggers[0].progress - 0.5) < 0.01);
 });
 
-test("picker follows layout changes and closes on Escape without a native host",async t=>{
-  const page=await fixture(t,"<section style='height:120px;width:200px'>Demo</section>");
-  await page.evaluate(()=>{
-    const attach=Element.prototype.attachShadow;
-    Element.prototype.attachShadow=function(opts){
-      window.panel=attach.call(this,opts);
+test("responsive comparisons include shorthand spacing and both crops per width", async () => {
+  const html =
+    "<style>section{padding:20px}@media(max-width:500px){section{padding:8px}}</style><section>Width</section>";
+  const result = await inspect(browser, {
+    ...options,
+    width: 1280,
+    compareWidth: 390,
+    url: "data:text/html," + encodeURIComponent(html),
+  });
+  const diff = JSON.parse(result.content[0].text).comparison;
+  assert.equal(result.content.length, 5);
+  assert.deepEqual(diff.baselineChanges.padding, {
+    before: "20px",
+    after: "8px",
+  });
+});
+
+test("picker follows layout changes and closes on Escape without a native host", async (t) => {
+  const page = await fixture(
+    t,
+    "<section style='height:120px;width:200px'>Demo</section>",
+  );
+  await page.evaluate(() => {
+    const attach = Element.prototype.attachShadow;
+    Element.prototype.attachShadow = function (opts) {
+      window.panel = attach.call(this, opts);
       return window.panel;
     };
-    window.chrome.runtime={sendMessage:async()=>({ok:true})};
+    window.chrome.runtime = { sendMessage: async () => ({ ok: true }) };
   });
-  for(const script of ["inspect","pick"])await page.addScriptTag({path:"extension/"+script+".js"});
+  for (const script of ["inspect", "pick"])
+    await page.addScriptTag({ path: "extension/" + script + ".js" });
   await page.locator("section").click();
-  await page.waitForFunction(()=>window.panel.querySelector("summary"),null,{timeout:4000});
-  await page.evaluate(()=>{
-    window.panel.querySelector("details").open=true;
-    document.querySelector("section").style.width="310px";
+  await page.waitForFunction(
+    () => window.panel.querySelector("summary"),
+    null,
+    { timeout: 4000 },
+  );
+  await page.evaluate(() => {
+    window.panel.querySelector("details").open = true;
+    document.querySelector("section").style.width = "310px";
   });
-  await page.waitForFunction(()=>window.panel.querySelector("pre").textContent.includes("width: 310px")&&window.panel.querySelector("strong").textContent.includes("310 ×"),null,{timeout:2000});
+  await page.waitForFunction(
+    () =>
+      window.panel.querySelector("pre").textContent.includes("width: 310px") &&
+      window.panel.querySelector("strong").textContent.includes("310 ×"),
+    null,
+    { timeout: 2000 },
+  );
   await page.keyboard.press("Escape");
-  assert.equal(await page.evaluate(()=>window.panel.host.isConnected),false);
+  assert.equal(await page.evaluate(() => window.panel.host.isConnected), false);
 });
 
-test("reduced motion preference reaches the page before it renders",async()=>{
-  const markup="<style>@media(prefers-reduced-motion:reduce){section{opacity:.5}}</style><section>Demo</section>";
-  const result=await inspect(browser,{...options,width:640,reducedMotion:true,url:"data:text/html,"+encodeURIComponent(markup)});
-  const data=JSON.parse(result.content[0].text);
-  assert.equal(data.reducedMotion,true);
-  assert.equal(data.styles.opacity,"0.5");
-});
-
-
-test("summary keeps late motion when raw changes hit the cap",async t=>{
-  const page=await fixture(t,"<section>"+"<span>text</span>".repeat(125)+"</section>");
-  await page.evaluate(()=>{
-    for(const el of document.querySelectorAll("span"))el.animate([{opacity:0},{opacity:1}],{duration:3000,iterations:Infinity});
+test("reduced motion preference reaches the page before it renders", async () => {
+  const markup =
+    "<style>@media(prefers-reduced-motion:reduce){section{opacity:.5}}</style><section>Demo</section>";
+  const result = await inspect(browser, {
+    ...options,
+    width: 640,
+    reducedMotion: true,
+    url: "data:text/html," + encodeURIComponent(markup),
   });
-  const {data}=await measure(page,options);
-  assert.equal(data.changes.length,100);
-  assert.equal(data.movingLayers.length,125);
+  const data = JSON.parse(result.content[0].text);
+  assert.equal(data.reducedMotion, true);
+  assert.equal(data.styles.opacity, "0.5");
+});
+
+test("summary keeps late motion when raw changes hit the cap", async (t) => {
+  const page = await fixture(
+    t,
+    "<section>" + "<span>text</span>".repeat(125) + "</section>",
+  );
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll("span"))
+      el.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 3000,
+        iterations: Infinity,
+      });
+  });
+  const { data } = await measure(page, options);
+  assert.equal(data.changes.length, 100);
+  assert.equal(data.movingLayers.length, 125);
   assert.ok(data.movingLayers.at(-1).properties.includes("opacity"));
 });

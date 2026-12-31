@@ -68,35 +68,65 @@
     if (globalThis.cancelBuddy !== stop) return;
     document.documentElement.append(host);
     root.prepend(box);
-    box.style.background="transparent";
-    box.style.boxShadow="0 0 0 9999px #15112b66";
+    box.style.background = "transparent";
+    box.style.boxShadow = "0 0 0 9999px #15112b66";
     label.style.cssText =
       "pointer-events:auto;max-height:60vh;overflow:auto;width:min(600px,85vw);bottom:12px";
     label.replaceChildren();
-    const status=document.createElement("strong");
-    const details=document.createElement("details");
-    const summary=document.createElement("summary");
-    summary.textContent=(result?.ok?"Saved":"Save failed")+" · CSS & motion · "+data.motion.length+" animations · "+data.changes.length+" changes";
-    summary.style.cssText="cursor:pointer;margin-top:8px;color:#c5ff83";
+    const status = document.createElement("strong");
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent =
+      (result?.ok ? "Saved" : "Save failed") +
+      " · CSS & motion · " +
+      data.motion.length +
+      " animations · " +
+      data.changes.length +
+      " changes";
+    summary.style.cssText = "cursor:pointer;margin-top:8px;color:#c5ff83";
     details.append(summary);
-    label.append(status,details);
-    const pre=document.createElement("pre");
-    pre.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere";
-    const update=async ()=>{
-      if(!el.isConnected||!host.isConnected){stop();return;}
-      const rect=el.getBoundingClientRect();
-      Object.assign(box.style,{left:rect.x+"px",top:rect.y+"px",width:rect.width+"px",height:rect.height+"px"});
-      const style=getComputedStyle(el);
-      status.textContent="Live · "+el.localName+" · "+Math.round(rect.width)+" × "+Math.round(rect.height)+" · "+style.fontSize+" · opacity "+Number(style.opacity).toFixed(2)+" · Esc";
-      if(details.open){
-        const styles=await globalThis.inspectBuddy(el,{stylesOnly:true});
-        const css=".selection {\n"+Object.entries(styles).map(([k,v])=>"  "+k+": "+v+";").join("\n")+"\n}";
-        if(pre.textContent!==css)pre.textContent=css;
+    label.append(status, details);
+    const pre = document.createElement("pre");
+    pre.style.cssText = "white-space:pre-wrap;overflow-wrap:anywhere";
+    const update = async () => {
+      if (!el.isConnected || !host.isConnected) {
+        stop();
+        return;
       }
-      label.style.top=rect.top>innerHeight/2?"12px":"auto";
-      label.style.bottom=rect.top>innerHeight/2?"auto":"12px";
+      const rect = el.getBoundingClientRect();
+      Object.assign(box.style, {
+        left: rect.x + "px",
+        top: rect.y + "px",
+        width: rect.width + "px",
+        height: rect.height + "px",
+      });
+      const style = getComputedStyle(el);
+      status.textContent =
+        "Live · " +
+        el.localName +
+        " · " +
+        Math.round(rect.width) +
+        " × " +
+        Math.round(rect.height) +
+        " · " +
+        style.fontSize +
+        " · opacity " +
+        Number(style.opacity).toFixed(2) +
+        " · Esc";
+      if (details.open) {
+        const styles = await globalThis.inspectBuddy(el, { stylesOnly: true });
+        const css =
+          ".selection {\n" +
+          Object.entries(styles)
+            .map(([k, v]) => "  " + k + ": " + v + ";")
+            .join("\n") +
+          "\n}";
+        if (pre.textContent !== css) pre.textContent = css;
+      }
+      label.style.top = rect.top > innerHeight / 2 ? "12px" : "auto";
+      label.style.bottom = rect.top > innerHeight / 2 ? "auto" : "12px";
     };
-    timer=setInterval(update,100);
+    timer = setInterval(update, 100);
     update();
     if (result?.preview) {
       const img = document.createElement("img");
@@ -105,15 +135,36 @@
         "display:block;max-width:100%;max-height:26vh;margin:10px auto";
       details.append(img);
     } else if (e.shiftKey) label.append(" · Screenshot unavailable");
-    const heading=document.createElement("p");
-    heading.textContent="Live CSS · saved motion sample below";
-    const log=document.createElement("pre");
-    log.style.cssText=pre.style.cssText;
-    log.textContent=data.motion.map(m=>m.name+" · "+m.timing?.duration+"ms").concat(data.changes.slice(0,12).map(c=>c.ms+"ms · "+data.layers[c.index]+" · "+c.property+" → "+c.to)).join("\n") || "No changes sampled";
-    details.append(heading,pre,log);
-    window.addEventListener("keydown", e => {
-      if(e.key==="Escape")stop();
-    },{signal:live.signal});
-    window.addEventListener("pagehide", stop,{signal:live.signal});
+    const heading = document.createElement("p");
+    heading.textContent = "Live CSS · saved motion sample below";
+    const log = document.createElement("pre");
+    log.style.cssText = pre.style.cssText;
+    log.textContent =
+      data.motion
+        .map((m) => m.name + " · " + m.timing?.duration + "ms")
+        .concat(
+          data.changes
+            .slice(0, 12)
+            .map(
+              (c) =>
+                c.ms +
+                "ms · " +
+                data.layers[c.index] +
+                " · " +
+                c.property +
+                " → " +
+                c.to,
+            ),
+        )
+        .join("\n") || "No changes sampled";
+    details.append(heading, pre, log);
+    window.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key === "Escape") stop();
+      },
+      { signal: live.signal },
+    );
+    window.addEventListener("pagehide", stop, { signal: live.signal });
   });
 })();

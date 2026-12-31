@@ -36,9 +36,11 @@ export async function measure(
   const node = page.locator("css=" + selector).first();
   await node.waitFor({ state: "visible" });
   // Preserve the current scroll position for tall sections already on screen.
-  const visible = await node.evaluate(el => {
+  const visible = await node.evaluate((el) => {
     const r = el.getBoundingClientRect();
-    return r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth;
+    return (
+      r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth
+    );
   });
   if (!visible) await node.scrollIntoViewIfNeeded();
   await page.waitForTimeout(waitMs);
@@ -47,7 +49,8 @@ export async function measure(
     throw Error(
       "The selected element is outside the viewport. Try a visible parent.",
     );
-  const styles = () => node.evaluate(globalThis.inspectBuddy,{stylesOnly:true});
+  const styles = () =>
+    node.evaluate(globalThis.inspectBuddy, { stylesOnly: true });
   const before = await styles();
   if (action === "hover") await node.hover({ timeout: 4000 });
   const data = await node.evaluate(globalThis.inspectBuddy, {
@@ -94,9 +97,16 @@ export async function inspect(browser, options) {
       baselineChanges: differences(baseline, other.baseline),
       frameCount: other.images.length,
       actionChanges: other.data.styleChanges,
-      movingLayers:other.data.movingLayers.map(layer=>({...layer,selector:other.data.layers[layer.index]})),
-      animations:other.data.motion.map(m=>({name:m.name,target:other.data.layers[m.target],timing:m.timing})),
-      scrollPositions:other.data.samples.map(sample=>sample.scrollY),
+      movingLayers: other.data.movingLayers.map((layer) => ({
+        ...layer,
+        selector: other.data.layers[layer.index],
+      })),
+      animations: other.data.motion.map((m) => ({
+        name: m.name,
+        target: other.data.layers[m.target],
+        timing: m.timing,
+      })),
+      scrollPositions: other.data.samples.map((sample) => sample.scrollY),
       note: other.data.note,
     };
     images.push(...other.images);
