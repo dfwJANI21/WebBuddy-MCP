@@ -178,3 +178,11 @@ test("equal crops have zero difference and solid color changes affect all pixels
   assert.equal(result.content.length,4);
  }
 });
+
+test("motion trace pairs each frame with measured scroll position",async()=>{
+ const result=await motion(browser,{...sample("<section style='height:2600px'>Scroll</section>"),frames:3,action:"scroll",scrollBy:400});
+ const data=JSON.parse(result.content[0].text);
+ assert.equal(result.content.length,4);
+ assert.equal(data.timeline.at(-1).scrollY-data.timeline[0].scrollY,400);
+ assert.ok(data.timeline[2].ms>=390);
+});
