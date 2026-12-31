@@ -174,3 +174,8 @@ button[hidden],input[hidden],span[hidden],img[hidden]{display:none}
 @media(max-width:760px){.rail{width:91%}#modes button{min-height:40px}.split p{margin-bottom:20px}
 .bar .logo,.git{font-size:20px}.git{font-size:14px}
 #how h2{max-width:15ch}#how{padding-top:75px}}
+.kicker{background:#10172788;padding:4px 7px;width:fit-content;border-radius:4px;margin-left:0}
+.rail .mo-mq__pause{background:#fff;box-shadow:0 0 0 1px #d7d6df;z-index:2;color:#211d32}
+.rail .mo-mq__pause:focus-visible{background:#322661;color:white;outline:3px solid #7a59ff;outline-offset:2px}
+.rail .mo-mq__pause svg{fill:currentColor}
+@media(max-width:375px){.kicker{font-size:9px}.specimen{top:18%}}
