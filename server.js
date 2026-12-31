@@ -27,7 +27,8 @@ server.registerTool(
     };
   },
 );
-import { chromium } from "playwright-core";
+import {registerReports,launch} from "./register.js";
+registerReports(server);
 import { z } from "zod";
 import { inspect } from "./measure.js";
 server.registerTool(
@@ -47,24 +48,6 @@ server.registerTool(
       waitMs: z.number().int().min(0).max(10000).default(350),
     },
   },
-  async (options) => {
-    const { url } = options;
-    const u = new URL(url);
-    if (
-      (u.protocol !== "https:" && u.href !== "http://127.0.0.1:47831/") ||
-      u.username ||
-      u.password
-    )
-      throw Error("Use HTTPS without credentials or the WebBuddy demo URL");
-    const browser = await chromium.launch({
-      channel: "chrome",
-      chromiumSandbox: true,
-    });
-    try {
-      return await inspect(browser, options);
-    } finally {
-      await browser.close();
-    }
-  },
+  options=>launch(options,inspect),
 );
 await server.connect(new StdioServerTransport());
