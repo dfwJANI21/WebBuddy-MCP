@@ -11,3 +11,7 @@ The live outline and CSS update locally. Only the original selection is sent to 
 `inspect_page` visits a requested HTTPS URL or the exact WebBuddy demo address `http://127.0.0.1:47831/` in a fresh Chrome session. Use trusted pages only. Your signed-in profile is not shared. A width comparison visits the page twice. Hover and scroll can trigger site scripts and network requests.
 
 The client receives visible crops, sampled styles and animation details, including timing and property names from exposed GSAP objects when available. These inspections do not replace the manual selection.
+
+## Additional reports
+
+The design profile includes measured style frequencies, selected style variable values and asset counts. It excludes page copy and raw asset URLs. The motion trace captures the entire viewport, including content outside the selector. Visual comparison visits both URLs and sends visible crops and a difference image. Use pages you are comfortable sharing with your assistant. WebBuddy does not keep a history of these reports.
