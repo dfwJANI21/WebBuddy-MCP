@@ -78,12 +78,19 @@
     summary.style.cssText="cursor:pointer;margin-top:8px;color:#c5ff83";
     details.append(summary);
     label.append(status,details);
-    const update=()=>{
+    const pre=document.createElement("pre");
+    pre.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere";
+    const update=async ()=>{
       if(!el.isConnected||!host.isConnected){stop();return;}
       const rect=el.getBoundingClientRect();
       Object.assign(box.style,{left:rect.x+"px",top:rect.y+"px",width:rect.width+"px",height:rect.height+"px"});
       const style=getComputedStyle(el);
       status.textContent="Live · "+el.localName+" · "+Math.round(rect.width)+" × "+Math.round(rect.height)+" · "+style.fontSize+" · opacity "+Number(style.opacity).toFixed(2)+" · Esc";
+      if(details.open){
+        const styles=await globalThis.inspectBuddy(el,{stylesOnly:true});
+        const css=".selection {\n"+Object.entries(styles).map(([k,v])=>"  "+k+": "+v+";").join("\n")+"\n}";
+        if(pre.textContent!==css)pre.textContent=css;
+      }
       label.style.top=rect.top>innerHeight/2?"12px":"auto";
       label.style.bottom=rect.top>innerHeight/2?"auto":"12px";
     };
@@ -96,10 +103,12 @@
         "display:block;max-width:100%;max-height:26vh;margin:10px auto";
       details.append(img);
     } else if (e.shiftKey) label.append(" · Screenshot unavailable");
-    const pre = document.createElement("pre");
-    pre.style.whiteSpace = "pre-wrap";
-    pre.textContent = data.css;
-    details.append(pre);
+    const heading=document.createElement("p");
+    heading.textContent="Live CSS · saved motion sample below";
+    const log=document.createElement("pre");
+    log.style.cssText=pre.style.cssText;
+    log.textContent=data.motion.map(m=>m.name+" · "+m.timing?.duration+"ms").concat(data.changes.slice(0,12).map(c=>c.ms+"ms · "+data.layers[c.index]+" · "+c.property+" → "+c.to)).join("\n") || "No changes sampled";
+    details.append(heading,pre,log);
     window.addEventListener("keydown", function close(e) {
       if (e.key === "Escape" || !host.isConnected) {
         window.removeEventListener("keydown", close);
