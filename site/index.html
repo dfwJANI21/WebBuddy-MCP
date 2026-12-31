@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-type="software" data-motion><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebBuddy · Website inspection for AI agents</title>
+<meta name="description" content="Give Codex and Claude Code screenshots, CSS measurements, motion traces and visual comparisons through WebBuddy MCP.">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<link rel="icon" href="mark.svg"><link rel="preload" as="font" href="media/italic.woff2" crossorigin>
+<link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="moment.css"><link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+</head><body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5q0-2-3-2H6Q3 3 3 6v7q0 3 2 3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></symbol>
+<symbol id="type" viewBox="0 0 24 24"><path d="M3 8V5h18v3M12 5v15m-4 0h8"/></symbol>
+<symbol id="color" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><circle cx="8" cy="15" r="6"/><circle cx="16" cy="15" r="6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h18M11 10v11"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="logo" href="#top"><img src="mark.svg" width="40" height="36" alt="">WebBuddy</a>
+<nav><a href="#how">How it works</a><a href="#tools">Tools</a><a href="#compare">Compare</a><a href="https://github.com/dfwJANI21/WebBuddy-MCP#readme">Docs ↗</a></nav>
+<a class="git" href="https://github.com/dfwJANI21/WebBuddy-MCP"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" stroke="none"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.74c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.55.74.55 1.49l-.01 2.31c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+<button id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" data-enter>
+<div class="wrap intro">
+<h1>Give your agent <em>eyes for the web.</em></h1>
+<p class="lead">WebBuddy gives Codex and Claude Code five MCP tools to inspect websites, measure styles, and trace motion.</p>
+<div class="actions"><a class="btn" href="#install">Install WebBuddy <svg><use href="#arrow"/></svg></a><button class="watch"><svg><use href="#play"/></svg>Watch demo</button></div>
+</div>
+<div class="stage" aria-label="Interactive travel page example" data-view="type">
+<div class="frame">
+<div class="toolbar"><span aria-hidden="true" class="lights">● ● ●</span><span class="address"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>alta.example</span>
+<div id="modes" role="group" aria-label="Inspect the example"><button data-mode="type" aria-pressed="true"><svg><use href="#type"/></svg>Type</button><button data-mode="color"><svg><use href="#color"/></svg>Color</button><button data-mode="grid"><svg><use href="#grid"/></svg>Layout</button></div></div>
+<div class="landscape">
+<div class="alogo"><svg viewBox="0 0 42 22"><path d="m1 20 12-18 12 18H1Zm16 0L29 2l12 18Z"/></svg>ALTA</div><span class="issue">TRAVEL JOURNAL　 /　 01</span>
+<div class="specimen"><div class="kicker">NORTHERN ITALY</div><span class="mountain">Dolomites<span class="bounds"><i></i><i></i><i></i><i></i><b>h1</b></span></span></div>
+<div class="gridlines"></div>
+<svg class="cursor" viewBox="0 0 40 46"><path d="M4 3 35 28 20 29 12 42Z" fill="#6538ff" stroke="white" stroke-width="3"/></svg>
+<div class="panel" aria-live="polite"></div>
+</div></div></div>
+</section>
+<div data-moment="marquee-row" class="rail" data-moment-opts='{"speed":28}'><ul class="mo-mq__track"><li>Typography</li><li>CSS variables</li><li>Motion traces</li><li>Responsive layouts</li><li>Color palettes</li><li>Pixel differences</li><li>Scroll triggers</li></ul></div>
+<section id="how" class="wrap split block">
+<div><div class="eyebrow">How it works</div><h2>Inspect <em>any element.</em></h2>
+<p>Pick an element with the browser extension. WebBuddy reads its styles and watches for movement, including animations on child elements.</p>
+<div class="switch" id="clips"><button aria-pressed="true" data-clip="pick">Element picker</button><button data-clip="type">Type & motion</button></div>
+<p id="explain">The recorded picker runs on our demo with a simulated save. In your browser, Shift-click includes a screenshot.</p>
+</div><video controls playsinline muted preload="metadata" poster="media/pick.jpg" src="media/pick.mp4" aria-label="WebBuddy selecting a heading and opening its computed CSS"></video>
+</section>
+<section id="tools" class="dark"><div class="wrap block"><div class="eyebrow">The toolkit</div><h2>Five ways to <em>inspect a page.</em></h2><p class="instructions">Run <code>node demo.js</code> in your WebBuddy folder to try these prompts on the included demo.</p><div class="split toolgrid"><div id="choices" role="group" aria-label="Choose an MCP tool"></div><div class="sample" aria-live="polite"></div></div></div></section>
+<section class="wrap block split" id="compare"><div class="reveal"><img src="media/serif.png" alt="Autumn Winter in serif lettering"><img id="after" src="media/sans.png" alt="Condensed lettering in the same demo"><span id="line">↔</span><input id="compareSlider" type="range" min="0" max="100" value="48" aria-label="Reveal the two screenshots"></div>
+<div><div class="eyebrow">Visual comparison</div><h2>What changed <em>between builds?</em></h2><p><label for="compareSlider">Drag to compare</label> two 1200 × 820 screenshots from our demo. Changing the lettering and adding the tagline affected <strong>34.506%</strong> of pixels.</p><button id="difference" class="outline">Highlight changed pixels</button></div></section>
+<section id="install"><div class="wrap block"><div class="eyebrow">Installation · Windows</div><h2>Connect <em>your agent.</em></h2><p>Start with Node.js 22 or newer, Chrome, and your agent’s CLI. Choose your client and run the command in PowerShell.</p>
+<div class="terminal"><div class="switch" id="clients"><button data-client="codex" aria-pressed="true">Codex</button><button data-client="claude">Claude Code</button></div><div class="command"><code id="cmd"></code><button data-copy="cmd" aria-label="Copy installation command"><svg><use href="#copy"/></svg></button></div></div>
+<p>Restart your client and open a new chat. Try asking it to inspect the heading of a public website. For local pages, <a href="https://github.com/dfwJANI21/WebBuddy-MCP#optional-browser-picker">set up the optional picker ↗</a>.</p>
+</div></section><section class="wrap faq block"><h2>How WebBuddy <em>works.</em></h2>
+<details open><summary>What connects my agent to Chrome?</summary><p>The Model Context Protocol (MCP) lets your agent call WebBuddy on your computer. For a URL, WebBuddy opens a fresh Chrome session, measures the page and sends the results to the agent. Your existing sign-ins stay in your own browser.</p></details>
+<details><summary>Do I need the extension?</summary><p>Public HTTPS pages work without it. To inspect a signed-in tab or your own local project, run <code>node setup.js</code> in the installation folder. Load the extension folder from Chrome or Edge in developer mode. Press Alt+Shift+B to pick an element.</p></details>
+<details><summary>What can my agent see?</summary><p>Your agent can receive styles, page details and screenshots. A motion trace includes the full viewport. The picker keeps the latest selection in <code>selection.json</code>. Avoid sensitive pages and delete that file to clear the local copy.</p></details>
+<details><summary>Can it identify every animation?</summary><p>WebBuddy reads browser animations and exposed GSAP timelines. Private scripts, canvas drawing and short effects may escape detection. A motion trace helps you see the changes between frames.</p></details>
+</section></main>
+<footer class="wrap"><a class="logo" href="#top"><img src="mark.svg" width="36" height="34" alt="">WebBuddy</a><a href="https://github.com/dfwJANI21/WebBuddy-MCP/blob/main/PRIVACY.md">Privacy</a><a href="https://github.com/dfwJANI21/WebBuddy-MCP">GitHub ↗</a><a href="https://images.unsplash.com/photo-1470770841072-f978cf4d019e">Photo · Unsplash</a></footer>
+<dialog><button aria-label="Close demo" id="close">×</button><video src="media/pick.mp4" controls playsinline muted preload="none" aria-label="Element picker walkthrough"></video><p>Picker walkthrough on the WebBuddy demo with a simulated save.</p></dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="motion.js"></script><script src="site.js" defer></script>
+</body></html>
