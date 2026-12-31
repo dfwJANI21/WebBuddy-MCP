@@ -89,3 +89,14 @@ test("reduced motion preference reaches the page before it renders",async()=>{
   assert.equal(data.styles.opacity,"0.5");
 });
 
+
+test("summary keeps late motion when raw changes hit the cap",async t=>{
+  const page=await fixture(t,"<section>"+"<span>text</span>".repeat(125)+"</section>");
+  await page.evaluate(()=>{
+    for(const el of document.querySelectorAll("span"))el.animate([{opacity:0},{opacity:1}],{duration:3000,iterations:Infinity});
+  });
+  const {data}=await measure(page,options);
+  assert.equal(data.changes.length,100);
+  assert.equal(data.movingLayers.length,125);
+  assert.ok(data.movingLayers.at(-1).properties.includes("opacity"));
+});
