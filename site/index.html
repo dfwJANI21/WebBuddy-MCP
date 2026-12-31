@@ -26,7 +26,7 @@
 <section class="hero" data-enter>
 <div class="wrap intro">
 <h1>What font is<br>“Dolomites” set in?</h1>
-<p class="lead">Ask Codex or Claude Code about a website. WebBuddy opens it in Chrome and sends your agent the CSS, screenshots and motion data.</p>
+<p class="lead">Ask Codex, Cursor or Claude Code about a website. WebBuddy opens it in Chrome and sends your agent the CSS, screenshots and motion data.</p>
 <div class="actions"><a class="btn" href="#install">Install WebBuddy <svg><use href="#arrow"/></svg></a><button class="watch"><svg><use href="#play"/></svg>Watch demo</button></div>
 </div>
 <div class="stage" aria-label="Interactive travel page example" data-view="type">
@@ -51,10 +51,32 @@
 <section id="tools" class="tool-section"><div class="wrap block"><h2>Try the five MCP tools.</h2><p class="instructions">Run <code>node demo.js</code> in your WebBuddy folder. Choose a tool below and copy its prompt into your agent.</p><div class="split toolgrid"><div id="choices" role="group" aria-label="Choose an MCP tool"></div><div class="sample" aria-live="polite"></div></div></div></section>
 <section class="wrap block split" id="compare"><div class="reveal"><img src="media/serif.png" alt="Autumn Winter in serif lettering"><img id="after" src="media/sans.png" alt="Condensed lettering in the same demo"><span id="line">↔</span><input id="compareSlider" type="range" min="0" max="100" value="48" aria-label="Reveal the two screenshots"></div>
 <div><h2>Compare two screenshots.</h2><p><label for="compareSlider">Drag to compare</label> two 1200 × 820 screenshots from our demo. Changing the lettering and adding the tagline affected <strong>34.506%</strong> of pixels.</p><button id="difference" class="outline">Highlight changed pixels</button></div></section>
-<section id="install"><div class="wrap block"><div><h2>Install on Windows</h2><p>Start with Node.js 22 or newer, Chrome, and your agent’s CLI. Choose your client and run the command in PowerShell.</p></div><div>
-<div class="terminal"><div class="switch" id="clients"><button data-client="codex" aria-pressed="true">Codex</button><button data-client="claude">Claude Code</button></div><div class="command"><code id="cmd"></code><button data-copy="cmd" aria-label="Copy installation command"><svg><use href="#copy"/></svg></button></div></div>
-<p>Restart your client and open a new chat. Try asking it to inspect the heading of a public website. For local pages, <a href="https://github.com/dfwJANI21/WebBuddy-MCP#optional-browser-picker">set up the optional picker ↗</a>.</p>
-</div></div></section><section class="wrap faq block"><h2>How WebBuddy works.</h2><div>
+<section id="install"><div class="wrap block">
+<div><h2>Install WebBuddy</h2>
+<p>Use WebBuddy with Codex, Cursor or Claude Code on Windows. You’ll need Node.js 22 or newer and Google Chrome.</p>
+<a class="guide" href="https://github.com/dfwJANI21/WebBuddy-MCP#troubleshooting">Troubleshooting ↗</a></div>
+<div class="setup">
+<details name="setup" open><summary><span>1</span>Connect your agent</summary><div class="step">
+<div id="clients" class="switch" role="group" aria-label="Coding client">
+<button data-client="codex">Codex</button><button data-client="cursor">Cursor</button><button data-client="claude">Claude Code</button></div>
+<div id="methods" role="group" aria-label="Installation method">
+<button data-method="agent">Ask your agent</button><button data-method="cli">CLI</button><button data-method="plugin" hidden>Claude plugin</button></div>
+<p id="setup-note" aria-live="polite"></p><div id="commands"></div>
+<details class="manage"><summary>Updates and removal</summary><div id="maintenance"></div></details>
+<button data-next="1">Next · Check the connection <svg><use href="#arrow"/></svg></button>
+</div></details>
+<details name="setup"><summary><span>2</span>Check the connection</summary><div class="step">
+<p id="restart"></p><div id="check-command"></div><p id="check-result"></p>
+<button data-next="2">Next · Inspect a website <svg><use href="#arrow"/></svg></button>
+</div></details>
+<details name="setup"><summary><span>3</span>Inspect a website</summary><div class="step">
+<p>Paste this prompt into a new agent chat.</p>
+<div id="first-prompt"></div>
+<p>Look for a font size, line height and a screenshot. WebBuddy opens a fresh Chrome session for public HTTPS pages.</p>
+<p id="picker-tip">To inspect an existing tab, <a href="https://github.com/dfwJANI21/WebBuddy-MCP#optional-browser-picker">install the optional browser picker ↗</a>.</p>
+</div></details>
+</div></div></section>
+<section class="wrap faq block"><h2>How WebBuddy works.</h2><div>
 <details open><summary>What connects my agent to Chrome?</summary><p>The Model Context Protocol (MCP) lets your agent call WebBuddy on your computer. For a URL, WebBuddy opens a fresh Chrome session, measures the page and sends the results to the agent. Your existing sign-ins stay in your own browser.</p></details>
 <details><summary>Do I need the extension?</summary><p>Public HTTPS pages work without it. To inspect a signed-in tab or your own local project, run <code>node setup.js</code> in the installation folder. Load the extension folder from Chrome or Edge in developer mode. Press Alt+Shift+B to pick an element.</p></details>
 <details><summary>What can my agent see?</summary><p>Your agent can receive styles, page details and screenshots. A motion trace includes the full viewport. The picker keeps the latest selection in <code>selection.json</code>. Avoid sensitive pages and delete that file to clear the local copy.</p></details>
