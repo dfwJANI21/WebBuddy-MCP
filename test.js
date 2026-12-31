@@ -136,3 +136,34 @@ test("unequal crop extents count only pixels present in either input", async () 
   assert.equal(report.changed, 4);
   assert.equal(report.percent, 80);
 });
+
+import { cursorConfig } from "./cursor.js";
+
+test("Cursor setup preserves comments, unrelated tools, and trailing commas", (t) => {
+  const dir = fs.mkdtempSync("./test-");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const path = dir + "/mcp.json";
+  fs.writeFileSync(
+    path,
+    '{"mcpServers":{/*keep*/"other":{"command":"sample"},}}',
+  );
+  const entry = { command: "node", args: ["path with spaces/server.js"] };
+  cursorConfig(dir).write(entry);
+  assert.deepEqual(cursorConfig(dir).entry, entry);
+  cursorConfig(dir).write(undefined);
+  const after = fs.readFileSync(path, "utf8");
+  assert.match(after, /keep/);
+  assert.match(after, /sample/);
+  assert.equal(cursorConfig(dir).entry, undefined);
+});
+
+test("Cursor setup refuses invalid settings and concurrent edits", (t) => {
+  const dir = fs.mkdtempSync("./test-");
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const path = dir + "/mcp.json";
+  const edit = cursorConfig(dir);
+  fs.writeFileSync(path, "{invalid");
+  assert.throws(() => edit.write({ command: "node" }), /changed/);
+  assert.throws(() => cursorConfig(dir), /Invalid/);
+  assert.equal(fs.readFileSync(path, "utf8"), "{invalid");
+});
