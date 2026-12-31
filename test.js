@@ -11,7 +11,12 @@ test("native message to MCP", async (t) => {
   for (const f of [
     "host.js",
     "server.js",
-    "measure.js","register.js","reports.js","visual.js","design.js","timeline.js",
+    "measure.js",
+    "register.js",
+    "reports.js",
+    "visual.js",
+    "design.js",
+    "timeline.js",
     "storage.js",
     "extension/inspect.js",
   ])
@@ -109,21 +114,25 @@ test("detect child animation and JS movement", async () => {
   assert.ok(result.changes.some((c) => c.index === 1 && c.property === "x"));
 });
 
-
-
-test("timeline tracks preserve missing frames and independent ranges",async()=>{
- const {timelineTracks}=await import("./timeline.js");
- const points=[0,.5,1].map((v,i)=>({x:100*v,animations:i?[{id:1,name:"slide",progress:v}]:[]}));
- const tracks=timelineTracks(points);
- assert.deepEqual(tracks.map(t=>t.plot),["▁▅█","·▁█"]);
+test("timeline tracks preserve missing frames and independent ranges", async () => {
+  const { timelineTracks } = await import("./timeline.js");
+  const points = [0, 0.5, 1].map((v, i) => ({
+    x: 100 * v,
+    animations: i ? [{ id: 1, name: "slide", progress: v }] : [],
+  }));
+  const tracks = timelineTracks(points);
+  assert.deepEqual(
+    tracks.map((t) => t.plot),
+    ["▁▅█", "·▁█"],
+  );
 });
 
-test("unequal crop extents count only pixels present in either input",async()=>{
- const {PNG}=await import("pngjs");
- const {comparePixels}=await import("./visual.js");
- const blank=(width,height)=>PNG.sync.write(new PNG({width,height}));
- const report=comparePixels(blank(3,1),blank(1,3));
- assert.equal(report.total,5);
- assert.equal(report.changed,4);
- assert.equal(report.percent,80);
+test("unequal crop extents count only pixels present in either input", async () => {
+  const { PNG } = await import("pngjs");
+  const { comparePixels } = await import("./visual.js");
+  const blank = (width, height) => PNG.sync.write(new PNG({ width, height }));
+  const report = comparePixels(blank(3, 1), blank(1, 3));
+  assert.equal(report.total, 5);
+  assert.equal(report.changed, 4);
+  assert.equal(report.percent, 80);
 });

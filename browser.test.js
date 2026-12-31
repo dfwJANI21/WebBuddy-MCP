@@ -159,30 +159,55 @@ test("summary keeps late motion when raw changes hit the cap", async (t) => {
   assert.ok(data.movingLayers.at(-1).properties.includes("opacity"));
 });
 
-import {profile,compare,motion} from "./reports.js";
-const sample=(markup)=>({...options,width:640,url:"data:text/html,"+encodeURIComponent(markup)});
-test("design profile counts rendered text and omits private content",async()=>{
- const result=await profile(browser,sample("<section style='--brand:#c04030;--secret:hidden;display:grid'><b>private</b><b>copy</b><canvas></canvas></section>"));
- const data=JSON.parse(result.content[0].text);
- assert.equal(data.typography[0].count,2);
- assert.equal(data.assets.canvas,1);
- assert.equal(data.cssVariables["--brand"],"#c04030");
- assert.doesNotMatch(result.content[0].text,/private|secret/);
+import { profile, compare, motion } from "./reports.js";
+const sample = (markup) => ({
+  ...options,
+  width: 640,
+  url: "data:text/html," + encodeURIComponent(markup),
+});
+test("design profile counts rendered text and omits private content", async () => {
+  const result = await profile(
+    browser,
+    sample(
+      "<section style='--brand:#c04030;--secret:hidden;display:grid'><b>private</b><b>copy</b><canvas></canvas></section>",
+    ),
+  );
+  const data = JSON.parse(result.content[0].text);
+  assert.equal(data.typography[0].count, 2);
+  assert.equal(data.assets.canvas, 1);
+  assert.equal(data.cssVariables["--brand"], "#c04030");
+  assert.doesNotMatch(result.content[0].text, /private|secret/);
 });
 
-test("equal crops have zero difference and solid color changes affect all pixels",async()=>{
- const box=color=>sample("<style>section{height:70px;background:"+color+"}</style><section></section>");
- for(const [color,percent] of [["red",0],["blue",100]]){
-  const result=await compare(browser,{...box("red"),otherUrl:box(color).url});
-  assert.equal(JSON.parse(result.content[0].text).pixels.percent,percent);
-  assert.equal(result.content.length,4);
- }
+test("equal crops have zero difference and solid color changes affect all pixels", async () => {
+  const box = (color) =>
+    sample(
+      "<style>section{height:70px;background:" +
+        color +
+        "}</style><section></section>",
+    );
+  for (const [color, percent] of [
+    ["red", 0],
+    ["blue", 100],
+  ]) {
+    const result = await compare(browser, {
+      ...box("red"),
+      otherUrl: box(color).url,
+    });
+    assert.equal(JSON.parse(result.content[0].text).pixels.percent, percent);
+    assert.equal(result.content.length, 4);
+  }
 });
 
-test("motion trace pairs each frame with measured scroll position",async()=>{
- const result=await motion(browser,{...sample("<section style='height:2600px'>Scroll</section>"),frames:3,action:"scroll",scrollBy:400});
- const data=JSON.parse(result.content[0].text);
- assert.equal(result.content.length,4);
- assert.equal(data.timeline.at(-1).scrollY-data.timeline[0].scrollY,400);
- assert.ok(data.timeline[2].ms>=390);
+test("motion trace pairs each frame with measured scroll position", async () => {
+  const result = await motion(browser, {
+    ...sample("<section style='height:2600px'>Scroll</section>"),
+    frames: 3,
+    action: "scroll",
+    scrollBy: 400,
+  });
+  const data = JSON.parse(result.content[0].text);
+  assert.equal(result.content.length, 4);
+  assert.equal(data.timeline.at(-1).scrollY - data.timeline[0].scrollY, 400);
+  assert.ok(data.timeline[2].ms >= 390);
 });

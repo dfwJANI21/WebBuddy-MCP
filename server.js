@@ -27,7 +27,7 @@ server.registerTool(
     };
   },
 );
-import {registerReports,launch} from "./register.js";
+import { registerReports, launch } from "./register.js";
 registerReports(server);
 import { z } from "zod";
 import { inspect } from "./measure.js";
@@ -48,6 +48,6 @@ server.registerTool(
       waitMs: z.number().int().min(0).max(10000).default(350),
     },
   },
-  options=>launch(options,inspect),
+  (options) => launch(options, inspect),
 );
 await server.connect(new StdioServerTransport());
