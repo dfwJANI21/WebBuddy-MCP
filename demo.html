@@ -2,12 +2,13 @@
   name="viewport"
   content="width=device-width,initial-scale=1"
 /><title>WebBuddy • Typography study</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap">
 <style>
   body {
     margin: 0 4vw;
     color: #352120;
     background: #f5f0e7;
-    font: 14px system-ui;
+    font: 14px Inter, Arial, sans-serif;
   }
   header,
   footer {
@@ -43,7 +44,7 @@
     gap: 6px;
     padding: 0 7px;
     color: #f0f0f0;
-    font: 500 12px/1.3 "Pretendard KR", "Helvetica Neue", Helvetica, "Pretendard Variable", Arial, sans-serif;
+    font: 500 12px/1.3 Inter, Arial, sans-serif;
   }
   .tools button {
     display: inline-flex;
@@ -113,18 +114,61 @@
     animation: rise 4s ease-in-out infinite alternate;
   }
   main {
-    overflow: hidden;
-    padding: 2vw 0 4vw;
+    position: relative;
     margin: 6vh 0;
+    padding: 2vw 0 4vw;
   }
-  i {
+  .word { display: block; }
+  .word + .word { text-align: right; font-style: italic; padding-right: 2vw; }
+  [data-face="sans"] .word > span, .word svg, main p { display: none; }
+  main:has([data-face="sans"]) {
+    margin: clamp(32px, 6vh, 90px) 0;
+    padding: 0;
+  }
+  h1[data-face="sans"] {
+    width: min(100%, 142vh);
+    font-size: 0;
+    letter-spacing: 0;
+  }
+  [data-face="sans"] .word {
+    display: flex;
+    gap: 1.2%;
+    height: min(19vw, 29vh);
+    padding: 0;
+  }
+  [data-face="sans"] .word + .word {
+    width: 74%;
+    margin-top: min(1.2vw, 2vh);
+  }
+  [data-face="sans"] .word svg {
     display: block;
-    text-align: right;
-    padding-right: 2vw;
+    min-width: 0;
+    height: 100%;
+    flex: var(--weight) 1 0;
+    fill: currentColor;
+  }
+  h1[data-face="sans"] + p {
+    display: block;
+    position: absolute;
+    left: min(77%, 110vh);
+    bottom: 0;
+    margin: 0;
+    max-width: 17ch;
+    font: 300 32px/40px Inter, Arial, sans-serif;
+  }
+  @media (max-width: 1023px) {
+    [data-face="sans"] .word { height: 34vw; }
+    [data-face="sans"] .word + .word { width: 100%; margin-top: 2vw; }
+    h1[data-face="sans"] + p {
+      position: static;
+      margin-top: 36px;
+      font-size: 24px;
+      line-height: 36px;
+    }
   }
   @keyframes rise {
     from {
-      transform: translateY(12%);
+      transform: translateY(3%);
       opacity: 0.65;
     }
     to {
@@ -142,8 +186,8 @@
   <strong>WebBuddy</strong>
   <div class="bar">
     <div class="tools" role="group" aria-label="Typography and motion">
-      <button data-face="serif" aria-pressed="true"><b aria-hidden="true">Aa</b>Serif</button>
-      <button data-face="sans" aria-pressed="false"><b aria-hidden="true">Aa</b>Sans</button>
+      <button data-face="serif" aria-pressed="false"><b aria-hidden="true">Aa</b>Serif</button>
+      <button data-face="sans" aria-pressed="true"><b aria-hidden="true">Aa</b>Sans</button>
       <span class="divider"></span>
       <button id="motion">
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path/></svg>
@@ -157,16 +201,46 @@
       </button>
     </div>
   </div>
-  <span>A buddy for every web developer.</span>
+  <span>01 / Type study</span>
 </header>
 <main>
-  <h1>Autumn<i>Winter</i></h1>
+  <h1 data-face="sans" aria-label="Autumn Winter">
+    <span class="word">Autumn</span>
+    <span class="word">Winter</span>
+  </h1>
+  <p>A buddy for every web developer.</p>
 </main>
 <footer>
-  01 / TYPE STUDY <span>Click the WebBuddy extension, then select Autumn.</span>
+  WebBuddy <span>Click the WebBuddy extension, then select Autumn.</span>
 </footer>
 <script>
   const title = document.querySelector("h1");
+  // Original glyphs on a 100-unit cap height. Each width controls the
+  // relative space the letter occupies within its line.
+  const glyphs = {
+    A: [36, "M0 100L8 0H28L36 100H21L20 77H15L14 100ZM16 65H20L18 13Z"],
+    U: [33, "M0 0H14V86Q14 89 16.5 89T19 86V0H33V84Q33 100 17 100H16Q0 100 0 84Z"],
+    T: [32, "M0 0H32V12H23V100H9V12H0Z"],
+    M: [47, "M0 100V0H19L23.5 60L28 0H47V100H34V31L29 100H18L13 31V100Z"],
+    N: [36, "M0 100V0H16L24 60L23 0H36V100H20L12 40L13 100Z"],
+    W: [54, "M0 0H15L16.5 87L20 0H34L37.5 87L39 0H54L48 100H30L27 17L24 100H6Z"],
+    I: [14, "M0 0H14V100H0Z"],
+    E: [24, "M0 0H24V12H14V43H23V55H14V88H24V100H0Z"],
+    R: [34, "M0 100V0H18Q33 0 33 14V37Q33 47 26 49Q33 50 33 61V89Q33 96 34 100H20Q19 96 19 89V59Q19 55 16 55H14V100ZM14 11V44H16Q19 44 19 40V15Q19 11 16 11Z"]
+  };
+  for (const word of title.children) {
+    const letters = word.textContent.toUpperCase();
+    const fallback = document.createElement('span');
+    fallback.textContent = word.textContent;
+    word.replaceChildren(fallback);
+    for (const letter of letters) {
+      const [width, path] = glyphs[letter];
+      word.insertAdjacentHTML("beforeend",
+        '<svg aria-hidden="true" style="--weight:' + width +
+        '" viewBox="0 0 ' + width + ' 100" preserveAspectRatio="none">' +
+        '<path fill-rule="evenodd" d="' + path + '"/></svg>');
+    }
+  }
   const faces = document.querySelectorAll("button[data-face]");
   for (const button of faces) {
     button.onclick = () => {
