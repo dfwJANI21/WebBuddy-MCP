@@ -2,7 +2,7 @@
   "name": "webbuddy-mcp",
   "version": "1.0.0",
   "private": true,
-  "description": "",
+  "description": "Measure rendered websites, motion and component differences with MCP",
   "main": "server.js",
   "scripts": {
     "test": "node --test test.js",
@@ -20,5 +20,28 @@
   },
   "devDependencies": {
     "gsap": "^3.15.1"
+  },
+  "bin": {
+    "webbuddy": "install.js"
+  },
+  "files": [
+    "install.js",
+    "server.js",
+    "measure.js",
+    "design.js",
+    "visual.js",
+    "reports.js",
+    "register.js",
+    "setup.js",
+    "host.js",
+    "storage.js",
+    "demo.js",
+    "demo.html",
+    "PRIVACY.md",
+    "extension",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22"
   }
 }
