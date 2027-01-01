@@ -212,3 +212,9 @@ WebBuddy samples up to 150 elements over roughly 0.8 seconds by default, reports
 - **Visual comparison** accepts `url`, `otherUrl`, `selector` and optional `otherSelector`. It aligns visible crops at the upper left and marks pixels pink when any RGB channel changes by more than `tolerance` (default 16). Unmatched edges count as changes. It attempts to pause browser animations at their start. JavaScript, video and varying content may still affect the result.
 
 Run `npm.cmd test` for unit and MCP tests and `npm.cmd run test:browser` for Chrome tests.
+
+### Chrome DevTools evidence
+
+For a CSS selector, `inspect_page` uses Chrome's DevTools Protocol in its own browser session. Look in `devtools` for matched CSS declarations, inline styles, rendered font information and CSS keyframes. For two widths the second report is in `comparison.devtools`. No DevTools window or new extension permissions are needed.
+
+A matching rule may have been overridden. Compare it with the computed style. For example, a declared size of 2rem may compute to 32px. Fonts are most useful on elements with direct text. For animations on children, inspect the animated element itself. Unsupported targets still receive the normal browser measurements when available.
