@@ -12,6 +12,7 @@ test("native message to MCP", async (t) => {
     "host.js",
     "server.js",
     "measure.js",
+    "devtools.js",
     "register.js",
     "reports.js",
     "visual.js",

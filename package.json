@@ -28,6 +28,7 @@
     "install.js",
     "server.js",
     "measure.js",
+    "devtools.js",
     "design.js",
     "visual.js",
     "reports.js",
