@@ -224,3 +224,24 @@ test("record a continuously moving element without waiting for stability", async
   assert.equal(result.content.length, 4);
   assert.ok(JSON.parse(result.content[0].text).timeline[0].animations.length);
 });
+
+test("DevTools reports authored units, a real font and animation keyframes", async (t) => {
+  const page = await fixture(
+    t,
+    `<style>
+ @keyframes slide { from {transform:translateX(0)} to {transform:translateX(20px)} }
+ section {font-size:2rem; animation:slide 4s linear infinite}
+ </style><section>WebBuddy</section>`,
+  );
+  const { data } = await measure(page, options);
+  const d = data.devtools;
+  assert.equal(d.available, true);
+  assert.ok(
+    d.rules.some((r) =>
+      r.declarations.some(([k, v]) => k === "font-size" && v === "2rem"),
+    ),
+  );
+  assert.equal(d.keyframes[0].name, "slide");
+  assert.equal(d.keyframes[0].frames.length, 2);
+  assert.ok(d.fonts.some((font) => font.glyphCount > 0));
+});
