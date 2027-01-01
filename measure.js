@@ -1,4 +1,4 @@
-import {devtoolsSnapshot} from "./devtools.js";
+import { devtoolsSnapshot } from "./devtools.js";
 import "./extension/inspect.js";
 
 export function differences(before, after) {
@@ -52,7 +52,9 @@ export async function measure(
     scrollBy: action === "scroll" ? scrollBy : 0,
   });
   const after = await styles();
-  data.devtools = await devtoolsSnapshot(page,selector).catch(()=>({available:false}));
+  data.devtools = await devtoolsSnapshot(page, selector).catch(() => ({
+    available: false,
+  }));
   data.action = action;
   data.styleChanges = differences(before, after);
   const second = await capture(page, node);
